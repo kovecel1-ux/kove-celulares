@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Kove celulares</title>
+<meta name="claude:search" content="Tienda web de celulares Android de Kove. Muestra equipos Samsung, Motorola y Xiaomi con sus características, permite filtrarlos por marca, elegir memoria y color, sumar al carrito y comprar en la página con transferencia o Mercado Pago. Incluye sección mayorista, contacto y un panel privado para editar equipos, precios y pedidos. Diseño en azul, azul marino y violeta con fotos grandes de los equipos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light;--navy:#0d0666;--blue:#2b30ff;--violet:#571cd8;--ink:#0b0a1f;--soft:#4b4a63;--line:#dcdcf2;--wash:#f0f0ff}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,48px)}
+p{margin:0}img{max-width:100%;display:block}a{color:inherit}
+.in{width:min(1240px,100% - 2*max(16px,4vw));margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border:2px solid transparent;border-radius:999px;font:600 16px/1.2 Inter,sans-serif;text-decoration:none;text-align:center;cursor:pointer;background:var(--blue);color:#fff}
+.btn:hover{background:var(--navy)}
+.btn.w{background:#fff;color:var(--navy)}.btn.w:hover{background:#dfe0ff}
+.btn.o{background:none;border-color:currentColor;color:var(--navy)}.btn.o:hover{background:var(--wash)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--blue)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.tira{background:var(--blue);color:#fff;text-align:center;padding:9px 16px;font:800 15px/1.35 Montserrat,sans-serif;position:relative}
+.tira span{animation:titila 1.6s ease-in-out infinite}@keyframes titila{0%,45%,100%{opacity:1}70%{opacity:.15}}
+.oc{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+<div class="tira"><span id="envios"></span></div>
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff}
+header .in{display:flex;align-items:center;gap:18px;min-height:64px;position:relative}
+#mb{width:48px;height:48px;margin-left:-10px;border:0;border-radius:12px;background:none;cursor:pointer;display:grid;place-content:center;gap:6px}#mb:hover{background:#ffffff1f}
+#mb i{display:block;width:26px;height:3px;border-radius:3px;background:#fff;transition:transform .2s,opacity .2s}#mb[aria-expanded=true] i:nth-child(1){transform:translateY(9px) rotate(45deg)}#mb[aria-expanded=true] i:nth-child(2){opacity:0}#mb[aria-expanded=true] i:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+#mn{position:absolute;top:100%;left:-8px;width:min(320px,calc(100vw - 16px));background:#fff;color:var(--navy);border-radius:0 0 20px 20px;padding:14px;box-shadow:0 18px 40px #0d066640;max-height:calc(100vh - 80px);overflow:auto}
+#mn button,#mn a{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;padding:8px 14px;border:0;border-radius:12px;background:none;color:var(--navy);font:700 18px Montserrat,sans-serif;text-align:left;text-decoration:none;cursor:pointer}
+#mn button:hover,#mn a:hover{background:var(--wash)}#mn hr{border:0;border-top:1px solid var(--line);margin:8px 14px}#mn small{font:500 14px Inter,sans-serif;color:var(--soft)}
+header .logo img{width:112px;height:auto}
+nav{display:flex;align-items:center;gap:24px;margin-left:auto}header .logo,#mb{flex:none}
+nav a{text-decoration:none;font-weight:500;padding-block:12px}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+#open{min-height:46px;padding:8px 14px 8px 16px;white-space:nowrap;gap:9px;flex:none}#open svg{width:25px;height:25px;fill:none;stroke:var(--blue);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}#open circle{fill:var(--blue);stroke:none}
+#open b{margin-left:0;min-width:24px;padding:3px 7px;border-radius:99px;background:var(--blue);color:#fff;font-size:13px}
+.bus{position:relative;flex:1;max-width:520px;margin:0 8px}.bus svg{position:absolute;left:17px;top:50%;translate:0 -50%;width:21px;height:21px;fill:none;stroke:var(--blue);stroke-width:2.6;stroke-linecap:round;pointer-events:none}
+.bus input{display:block;width:100%;min-height:46px;padding:8px 18px 8px 48px;border:2px solid #fff;border-radius:99px;background:#fff;color:var(--ink);font:400 16px Inter,sans-serif}.bus input::placeholder{color:#66657d}.bus input:focus{outline:0;border-color:#fff;box-shadow:0 0 0 4px #8d90ff}
+@media(max-width:960px){nav{display:none}#open{margin-left:auto}}
+@media(max-width:640px){html{scroll-padding-top:128px}header .in{flex-wrap:wrap;gap:4px 8px;padding-bottom:12px}.bus{order:9;flex:1 0 100%;max-width:none;margin:0}#open{padding-inline:13px 11px}}
+</style>
+<header><div class="in">
+  <button id="mb" type="button" aria-label="Menú" aria-expanded="false" aria-controls="mn"><i></i><i></i><i></i></button>
+  <a class="logo" href="#inicio" aria-label="Kove, inicio"><img src="img/logo.png" alt="Kove" width="640" height="148"></a>
+  <form class="bus" id="qf" role="search"><label class="oc" for="q">Buscar celulares</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg><input type="search" id="q" placeholder="Buscá tu celular" autocomplete="off" enterkeyhint="search"></form>
+  <nav aria-label="Secciones"><a href="#equipos">Equipos</a><a href="#mayorista">Mayorista</a><a href="#contacto">Contacto</a></nav>
+  <button class="btn w" id="open" type="button" aria-label="Abrir el carrito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h2.6l2.5 11.2a1.6 1.6 0 0 0 1.6 1.3h8.7a1.6 1.6 0 0 0 1.6-1.2L21 7H5.6"/><circle cx="9.4" cy="19.8" r="1.5"/><circle cx="16.8" cy="19.8" r="1.5"/></svg><b id="count">0</b></button>
+<div id="mn" hidden></div></div></header>
+
+<main id="inicio">
+<style>
+.bn{position:relative;background:var(--wash);padding:clamp(14px,1.8vw,24px) 0}
+#pista{width:min(100% - 32px,max(360px,68vw),900px);margin-inline:auto;border-radius:18px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}#pista::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;scroll-snap-align:start}.sl img{display:block;width:100%;height:auto}
+@media(min-width:900px){#pista{width:min(100% - 32px,1400px)}}
+.sl:focus-visible{outline-offset:-5px;box-shadow:none}
+</style>
+<section class="bn" id="bn" aria-label="Novedades">
+  <h1 class="oc">Kove: celulares Android nuevos con envío a todo el país</h1>
+  <div id="pista"><a class="sl" href="#equipos"><picture><source media="(min-width:900px)" srcset="img/banner1-pc.webp" width="2610" height="727"><img src="img/banner1.webp" srcset="img/banner1-m.webp 900w, img/banner1.webp 2000w" sizes="(max-width:530px) 92vw, (max-width:1320px) 68vw, 900px" width="2000" height="727" alt="Renová tu celular. Lo último en Android para tu día a día. 25% off en transferencias bancarias. Comprar." fetchpriority="high"></picture></a><a class="sl" href="#mayorista"><picture><source media="(min-width:900px)" srcset="img/banner2-pc.webp" width="2610" height="727"><img src="img/banner2.webp" srcset="img/banner2-m.webp 900w, img/banner2.webp 2000w" sizes="(max-width:530px) 92vw, (max-width:1320px) 68vw, 900px" width="2000" height="727" alt="Descubrí nuestra sección mayorista: asesoramiento personalizado, marcas líderes y mejores precios."></picture></a><a class="sl" href="#contacto"><picture><source media="(min-width:900px)" srcset="img/banner3-pc.webp" width="2610" height="727"><img src="img/banner3.webp" srcset="img/banner3-m.webp 900w, img/banner3.webp 2000w" sizes="(max-width:530px) 92vw, (max-width:1320px) 68vw, 900px" width="2000" height="727" alt="Nuestros medios de contacto: WhatsApp +54 9 2236950144, Instagram kove_ar y kovecel1@gmail.com."></picture></a></div>
+</section>
+
+<style>
+#equipos{padding-block:clamp(20px,2.4vw,32px) clamp(44px,6vw,80px)}
+.barra{display:flex;flex-wrap:wrap;gap:14px 12px;align-items:center;justify-content:space-between;background:var(--wash);border-radius:22px;padding:12px}
+#f{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px;margin:-3px}#f::-webkit-scrollbar{display:none}
+#f button{flex:none;display:flex;align-items:center;gap:10px;min-height:54px;padding:6px 18px 6px 7px;border:0;border-radius:99px;background:#fff;color:var(--navy);font:700 16px Montserrat,sans-serif;cursor:pointer;transition:background .15s,color .15s}
+#f button>span{width:42px;height:42px;border-radius:50%;background:var(--blue);display:grid;place-items:center;overflow:hidden}#f button:not(:first-child)>span{background:#fff}#f button>span img{width:30px;height:30px;object-fit:contain}#f button>span:has([src*=samsung]){width:78px;border-radius:99px}#f button>span img[src*=samsung]{width:62px;height:auto}#f button:first-child>span img{width:21px;height:auto}#f button>span b{font:800 19px Montserrat,sans-serif;color:var(--blue)}
+#f small{font:500 14px Inter,sans-serif;color:var(--soft)}#f button:not([aria-pressed=true]):hover{background:#dfe0ff}#f [aria-pressed=true]{background:var(--navy);color:#fff}#f [aria-pressed=true] small{color:#d5d6ff}
+#f button:focus-visible{outline:3px solid var(--blue);outline-offset:0;box-shadow:none}
+.aj{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;padding-right:6px}
+.aj label{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px;color:var(--soft);white-space:nowrap}
+.aj select{appearance:none;min-height:48px;padding:8px 40px 8px 18px;border:2px solid transparent;border-radius:99px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232b30ff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/16px;color:var(--navy);font:600 16px Inter,sans-serif;cursor:pointer}.aj select:hover{border-color:#b9baf5}
+.aj .ck{min-height:48px;cursor:pointer}.aj .ck input{appearance:none;width:48px;height:28px;margin:0;border-radius:99px;background:#b4b5d6;position:relative;cursor:pointer;transition:background .2s}.aj .ck input::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:translate .2s}.aj .ck input:checked{background:var(--blue)}.aj .ck input:checked::after{translate:20px 0}
+.aj:has(#lmem:not([hidden])){gap:10px 12px}.aj:has(#lmem:not([hidden])) .so>span{display:none}.aj:has(#lmem:not([hidden])) select{padding-inline:16px 36px}
+.cta{display:flex;align-items:center;gap:16px;min-height:44px;margin:14px 0 12px;font-size:15px;color:var(--soft)}
+#lim{min-height:44px;padding:0;border:0;background:none;color:var(--blue);font:600 15px Inter,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media(max-width:760px){.barra{background:none;padding:0;gap:12px;border-radius:0}#f{width:calc(100% + 2*max(16px,4vw));margin:-3px calc(-1*max(16px,4vw));padding:3px max(16px,4vw)}#f button{background:var(--wash);min-height:50px;font-size:15px;padding-right:15px}#f button>span{width:38px;height:38px}
+.aj{width:100%;justify-content:space-between;gap:10px 14px;padding:0}.aj select{background-color:var(--wash)}.aj .so{flex:1}.aj:has(#lmem:not([hidden])) .so{flex:1 0 calc(50% - 6px)}.aj .so select{width:100%}.aj .so>span{display:none}.cta{margin:6px 0 10px}}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,268px),1fr));gap:32px 20px}
+.card{display:flex;flex-direction:column}
+.pic{position:relative;height:290px;border-radius:20px;overflow:hidden}
+.pic::before{content:"";position:absolute;inset:auto -18% -22% auto;width:88%;aspect-ratio:1.18;background:url(img/iso.png) center/contain no-repeat;opacity:.1}
+.pic img{position:relative;width:100%;height:100%;object-fit:contain;transition:transform .25s}.card:hover .pic img{transform:scale(1.04)}
+.card h3{font-size:21px;margin:16px 0 10px}
+dt{font-size:13px;color:var(--soft)}dd{margin:0;font-weight:600;font-size:15px;white-space:nowrap}
+.card h3,.una{text-align:center}
+.precio{text-align:center;margin-bottom:14px;line-height:1.35}.precio b{display:block;font:500 22px/1.3 Inter,sans-serif}.precio span{display:block;margin-top:6px;font-size:15px;color:var(--soft)}.precio strong{display:block;font:800 25px/1.25 Montserrat,sans-serif;color:var(--blue)}.precio em{display:block;font-style:normal;font-size:13px;color:var(--soft);margin-top:4px}
+.una{font-weight:500;margin-bottom:12px}
+.card select{width:100%;min-height:46px;margin-bottom:12px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:500 16px Inter,sans-serif}
+.gal{position:relative;height:100%;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.gal::-webkit-scrollbar{display:none}
+.gal span{flex:0 0 100%;scroll-snap-align:start;padding:22px}.gal.v span{padding-bottom:34px}
+.pts{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:6px;pointer-events:none}.pts i{width:8px;height:8px;border-radius:9px;background:#ffffff80;transition:width .2s}.pts i.on{width:20px;background:#fff}
+.fle{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border:0;border-radius:50%;background:#ffffffe6;color:var(--navy);cursor:pointer;display:grid;place-items:center}.fle:hover{background:#fff}.fle[data-g="-1"]{left:8px}.fle[data-g="1"]{right:8px}.fle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:none){.fle{display:none}}
+.act{margin-top:auto}.act .btn{width:100%}.act .btn:disabled{background:var(--wash);color:var(--soft);cursor:default}
+.act .btn{padding-inline:8px;font-size:15px}
+.card .btn.on{background:var(--navy)}
+@media(max-width:640px){#list{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}.pic{height:clamp(158px,48vw,250px);border-radius:16px}.gal span{padding:13px}.gal.v span{padding-bottom:26px}.pts{bottom:8px}.fle{width:36px;height:36px}
+.card h3{font-size:clamp(14px,4.1vw,18px);line-height:1.2;min-height:2.4em;display:grid;place-items:center;margin:11px 0 6px}.precio b{font-size:17px}.precio span{font-size:13px;margin-top:3px}.precio strong{font-size:clamp(18px,5.2vw,22px)}.precio{margin-bottom:10px}.una{font-size:14px;margin-bottom:8px}.card select{padding:6px 8px;margin-bottom:8px}.act .btn{min-height:44px;padding:8px 4px;font-size:clamp(13px,3.7vw,15px)}}
+</style>
+<section id="equipos"><div class="in">
+  <h2 class="oc">Celulares</h2>
+  <div class="barra"><div id="f" role="group" aria-label="Filtrar por marca"></div>
+  <div class="aj"><label class="so"><span>Ordenar por</span><select id="ord" aria-label="Ordenar por"><option value="rel">Relevancia</option><option value="barato">Menor precio</option><option value="caro">Mayor precio</option><option value="az">Nombre A a Z</option><option value="za">Nombre Z a A</option><option value="nuevo">Más nuevos</option></select></label>
+  <label id="lmem" class="so"><select id="mem" aria-label="Memoria"></select></label>
+  <label class="ck"><input type="checkbox" id="hay" role="switch">Con stock</label></div></div>
+  <div class="cta"><span><span id="nres" role="status"></span><span id="gar"></span></span><button type="button" id="lim" hidden>Quitar filtros</button></div>
+  <div id="list"></div>
+</div></section>
+
+
+
+
+
+
+<style>
+.how{background:var(--wash);padding-block:clamp(44px,6vw,80px)}
+.how .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.how ol{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:20px}
+.how li{padding-top:18px;border-top:2px solid #cfd0ff}.how li b{display:block;font:700 20px/1.25 Montserrat,sans-serif;margin-bottom:4px}
+.how li{color:var(--soft)}.how li b{color:var(--navy)}
+.pagos{display:grid;gap:14px}.pagos div{border-radius:24px;padding:24px 26px;background:var(--navy);color:#fff}.pagos div+div{background:#fff;color:var(--navy)}
+.pagos b{display:block;font:800 clamp(26px,3.4vw,40px)/1.1 Montserrat,sans-serif;margin:6px 0}.pagos p{font-size:15px}
+@media(max-width:640px){.how .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="how"><div class="in">
+  <div><h2>Comprás acá mismo</h2>
+    <ol><li><b>Elegí y sumá al carrito</b>Podés llevar varios equipos en la misma compra.</li><li><b>Pagá como prefieras</b>Con transferencia tenés descuento. Con Mercado Pago, tarjeta o dinero en cuenta.</li><li><b>Recibilo en tu casa</b>Lo enviamos por Andreani o Correo Argentino, a tu domicilio o a la sucursal que te quede cerca.</li></ol>
+  </div>
+  <div class="pagos" id="demo"></div>
+</div></section>
+
+<style>
+#pormayor{background:var(--violet);color:#fff;padding-block:clamp(30px,4vw,48px)}
+#pormayor .in{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;flex-wrap:wrap}
+#pormayor h2{font-size:clamp(26px,3.2vw,38px)}#pormayor p{margin-top:8px;max-width:52ch}
+.ec{display:inline-block;background:var(--navy);color:#fff;border-radius:99px;padding:3px 10px;font:600 13px/1.4 Inter,sans-serif;margin-bottom:5px}
+@media(max-width:640px){#pormayor .btn{width:100%}}
+</style>
+<section id="pormayor"><div class="in">
+  <div><h2>Comprá por mayor</h2><p>Para locales, revendedores y empresas. Dejanos tus datos y te pasamos la lista de precios.</p></div>
+  <a class="btn w" href="#mayorista">Pedir precios</a>
+</div></section>
+</main>
+<style>
+#compra{max-width:1120px;margin:auto;padding:clamp(28px,4vw,56px) max(16px,4vw) 72px;min-height:70vh}
+#compra .volver{background:none;border:0;padding:12px 0;min-height:44px;font:600 16px Inter,sans-serif;color:var(--blue);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+#compra .dos{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:22px}
+#compra fieldset{border:0;padding:0;margin:0 0 32px;min-width:0}#compra legend{font:700 21px/1.2 Montserrat,sans-serif;margin-bottom:14px;padding:0}
+#compra .g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}#compra .g label{grid-column:span 3}#compra .g .c2{grid-column:span 2}#compra .g .c4{grid-column:span 4}#compra .g .c6{grid-column:span 6}
+#compra label{font-weight:600;font-size:15px}#compra .g input,#x-suc input,#compra select{display:block;width:100%;min-height:48px;margin-top:5px;padding:8px 12px;border:2px solid #c9c9e6;border-radius:10px;background:#fff;color:var(--ink);font:400 16px Inter,sans-serif}
+.pg{display:flex;gap:14px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:10px;cursor:pointer}.pg:has(:checked){border-color:var(--blue);background:var(--wash)}.pg input{width:22px;height:22px;accent-color:var(--blue);flex:none}.pg span{flex:1}.pg small{display:block;font-weight:400;font-size:14px;color:var(--soft)}.pg b{font:800 20px Montserrat,sans-serif;white-space:nowrap}
+.res{background:var(--wash);border-radius:24px;padding:24px;position:sticky;top:84px}.res h2{font-size:22px;margin-bottom:14px}.res p{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid #d4d5fb}.res p>span:last-child{white-space:nowrap;text-align:right}.res .t{border:0;font:800 23px Montserrat,sans-serif;padding-top:16px}.res .btn{width:100%;margin-top:14px}.res small{display:block;margin-top:12px;font-size:14px;color:var(--soft)}
+.err{color:#b00020;font-weight:600;margin-top:12px}.err:empty{display:none}#x-met>p{color:var(--soft);font-size:15px}#x-met .ec{margin:0 0 4px}.trampa{position:absolute;left:-9999px}
+.fin{max-width:640px}.fin p{margin-top:14px}.fin dl{display:block;background:var(--wash);border-radius:20px;padding:18px 22px;margin:22px 0}.fin dl div{padding:8px 0}.fin dt{font-size:14px}.fin dd{font:700 20px/1.3 Montserrat,sans-serif;white-space:normal;overflow-wrap:anywhere}.fin .btn{margin-top:18px}
+@media(max-width:760px){#compra .dos{grid-template-columns:minmax(0,1fr)}#compra .g label,#compra .g .c4{grid-column:span 6}#compra .g .c2{grid-column:span 3}.res{position:static}}
+</style>
+<section id="compra" hidden></section>
+<style>
+#mayorista{background:radial-gradient(90% 120% at 100% 100%,var(--blue),transparent 60%),var(--violet);padding:clamp(18px,3vw,40px) 16px clamp(48px,7vw,96px);min-height:72vh}
+.mw{max-width:680px;margin:auto}.mw>.volver{background:none;border:0;padding:12px 0;min-height:44px;margin-bottom:8px;font:600 16px Inter,sans-serif;color:#fff;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+#mf,#mok{background:#fff;color:var(--ink);border-radius:28px;padding:clamp(24px,4.5vw,48px)}
+.mw h1{font-size:clamp(32px,5.4vw,52px)}.mw h1+p{color:var(--soft);font-size:clamp(16px,2vw,18px);margin:12px 0 0}#mmin{display:inline-block;margin-top:14px;background:var(--wash);color:var(--navy);border-radius:99px;padding:8px 16px;font-weight:600;font-size:15px}
+#mc{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}#mc .c2,#mc .btn,#me{grid-column:1/-1}
+#mc label{font-weight:600;font-size:15px}#mc input,#mc select,#mc textarea{display:block;width:100%;min-height:50px;margin-top:5px;padding:10px 13px;border:2px solid #c9c9e6;border-radius:11px;background:#fff;color:var(--ink);font:400 16px/1.4 Inter,sans-serif}#mc textarea{min-height:96px;resize:vertical}
+#mc .btn{min-height:56px;font-size:18px;gap:11px;margin-top:4px}#mc .btn img{width:22px;height:22px}#mc small{grid-column:1/-1;font-size:14px;color:var(--soft);text-align:center}#me{margin:0}
+#mok p{margin:14px 0 24px}.mb{display:flex;flex-wrap:wrap;gap:12px}.mb .o{color:var(--navy)}
+@media(max-width:520px){#mc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="mayorista" hidden><div class="mw"><button class="volver" type="button" id="mv">Volver a la tienda</button>
+  <form id="mf"><h1>Comprá por mayor</h1><p>Dejanos tus datos y te pasamos la lista de precios.</p><span id="mmin" hidden></span>
+  <div id="mc">
+    <label class="c2">Nombre y apellido<input id="m-nombre" name="nombre" autocomplete="name" maxlength="80" required></label>
+    <label>Negocio (opcional)<input id="m-negocio" name="negocio" autocomplete="organization" maxlength="80"></label>
+    <label>Tipo<select id="m-tipo" name="tipo"><option>Local</option><option>Tienda online</option><option>Revendedor</option><option>Empresa</option></select></label>
+    <label>Celular<input id="m-tel" name="tel" type="tel" autocomplete="tel" maxlength="30" pattern="[0-9 +\-\(\)]{8,30}" title="Con característica, por ejemplo 223 555-0100" required></label>
+    <label>Ciudad y provincia<input id="m-ciudad" name="ciudad" maxlength="80" required></label>
+    <label class="c2">¿Qué equipos y qué cantidad buscás? (opcional)<textarea id="m-nota" name="nota" maxlength="500"></textarea></label>
+    <label class="trampa" aria-hidden="true">No completar<input name="web" tabindex="-1" autocomplete="off"></label>
+    <p class="err" id="me" role="alert"></p>
+    <button class="btn"><img src="img/whatsapp.svg" alt=""><span>Pedir precios</span></button><small>Se abre WhatsApp con tu pedido ya escrito.</small></div></form>
+  <div id="mok" hidden></div></div></section>
+
+<style>
+footer{background:var(--navy);color:#fff;padding-block:clamp(44px,6vw,80px) 28px}
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;margin:28px 0 56px}
+.ct a{display:block;text-decoration:none;border-top:2px solid #ffffff55;padding-top:16px}.ct a:hover b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
+.ct b{display:block;font:800 clamp(21px,2.1vw,28px)/1.2 Montserrat,sans-serif;margin-top:4px}
+.end{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;font-size:14px}
+.ult{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:20px;padding-right:76px}#arrep{font-size:14px;padding:10px 0;text-underline-offset:4px}.ult .o{color:#fff}.ult .o:hover{background:#ffffff22}
+.end img{width:96px;height:auto}
+</style>
+<footer id="contacto"><div class="in">
+  <h2>Contactanos</h2>
+  <div class="ct"><a id="c-wa" target="_blank" rel="noopener">WhatsApp<b></b></a><a id="c-ig" target="_blank" rel="noopener">Instagram<b></b></a><a id="c-ma">Mail<b></b></a></div>
+  <div class="end"><img src="img/logo.png" alt="Kove" width="640" height="148"><span id="pie"></span></div>
+  <div class="ult"><a id="arrep" target="_blank" rel="noopener">Botón de arrepentimiento</a><button class="btn o" id="irpanel" type="button" hidden>Panel</button></div>
+</div></footer>
+
+<style>
+#wa-fijo{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:18px;z-index:4;width:62px;height:62px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 20px #0006;transition:transform .2s}#wa-fijo:hover{transform:scale(1.08)}#wa-fijo img{width:37px;height:37px}
+</style>
+<a id="wa-fijo" data-wa="Hola Kove, tengo una consulta." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><img src="img/whatsapp.svg" alt=""></a>
+<style>
+dialog{margin:0 0 0 auto;width:min(440px,100%);max-width:none;height:100%;max-height:none;border:0;padding:24px;background:#fff;color:var(--ink)}
+dialog::backdrop{background:#0d0666bb}
+dialog[open]{display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.top h2{font-size:28px}
+#close{min-height:44px;border:0;background:none;color:var(--navy);font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+#items{flex:1;overflow:auto}
+.it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.it img{width:64px;height:64px;object-fit:contain}.it b{font:700 16px/1.25 Montserrat,sans-serif}.it small{display:block;font:400 14px/1.4 Inter,sans-serif;color:var(--soft)}
+#tot{padding-top:16px;font-weight:600}#tot div{display:flex;justify-content:space-between;gap:12px}#tot div+div{color:var(--blue);font-size:19px}
+.q{display:flex;align-items:center}.q button{width:44px;height:44px;border:2px solid var(--line);border-radius:50%;background:#fff;color:var(--navy);font:600 20px/1 Inter,sans-serif;cursor:pointer}.q button:hover{border-color:var(--blue)}.q span{min-width:34px;text-align:center;font-weight:600}
+#items p{color:var(--soft);padding-block:20px}
+#send{margin-top:18px}#send[hidden]{display:none}
+</style>
+<dialog id="d" aria-labelledby="dt"><div class="top"><h2 id="dt">Tu carrito</h2><button id="close" type="button">Cerrar</button></div><div id="items"></div><div id="tot"></div><button class="btn" id="send" type="button">Finalizar compra</button></dialog>
+
+<div id="panel" hidden></div>
+<script type="application/json" id="cat">{
+ "tienda": {
+  "descuento": 25,
+  "whatsapp": "5492236950144",
+  "telefono": "+54 9 223 695-0144",
+  "instagram": "kove_ar",
+  "mail": "kovecel1@gmail.com",
+  "garantia": "con garantía",
+  "envios": "Envíos a todo el país",
+  "mayor_min": ""
+ },
+ "productos": [
+  {
+   "id": "note15pro",
+   "orden": 1,
+   "marca": "Xiaomi",
+   "nombre": "Redmi Note 15 Pro 5G",
+   "pantalla": "6,83\"",
+   "camara": "200 MP",
+   "bateria": "6.580 mAh",
+   "fondo": "blue",
+   "foto": "img/note15pro.webp",
+   "visible": true,
+   "opciones": []
+  },
+  {
+   "id": "a17",
+   "orden": 2,
+   "marca": "Samsung",
+   "nombre": "Samsung Galaxy A17",
+   "pantalla": "6,7\"",
+   "camara": "50 MP",
+   "bateria": "5.000 mAh",
+   "fondo": "violet",
+   "foto": "img/a17.webp",
+   "visible": true,
+   "opciones": []
+  },
+  {
+   "id": "g15",
+   "orden": 3,
+   "marca": "Motorola",
+   "nombre": "Motorola Moto G15",
+   "pantalla": "6,72\"",
+   "camara": "50 MP",
+   "bateria": "5.200 mAh",
+   "fondo": "blue",
+   "foto": "img/g15.webp",
+   "visible": true,
+   "opciones": []
+  },
+  {
+   "id": "a16-5g",
+   "orden": 4,
+   "marca": "Samsung",
+   "nombre": "Samsung Galaxy A16 5G",
+   "pantalla": "6,7\"",
+   "camara": "50 MP",
+   "bateria": "5.000 mAh",
+   "fondo": "navy",
+   "foto": "img/a16-5g.webp",
+   "visible": true,
+   "opciones": []
+  },
+  {
+   "id": "redmi15c",
+   "orden": 5,
+   "marca": "Xiaomi",
+   "nombre": "Redmi 15C",
+   "pantalla": "6,9\"",
+   "camara": "50 MP",
+   "bateria": "6.000 mAh",
+   "fondo": "violet",
+   "foto": "img/redmi15c.webp",
+   "visible": true,
+   "opciones": []
+  },
+  {
+   "id": "a16",
+   "orden": 6,
+   "marca": "Samsung",
+   "nombre": "Samsung Galaxy A16",
+   "pantalla": "6,7\"",
+   "camara": "50 MP",
+   "bateria": "5.000 mAh",
+   "fondo": "blue",
+   "foto": "img/a16.webp",
+   "visible": true,
+   "opciones": []
+  },
+  {
+   "id": "a06",
+   "orden": 7,
+   "marca": "Samsung",
+   "nombre": "Samsung Galaxy A06",
+   "pantalla": "6,7\"",
+   "camara": "50 MP",
+   "bateria": "5.000 mAh",
+   "fondo": "navy",
+   "foto": "img/a06.webp",
+   "visible": true,
+   "opciones": []
+  },
+  {
+   "id": "g06",
+   "orden": 8,
+   "marca": "Motorola",
+   "nombre": "Motorola Moto G06",
+   "pantalla": "6,88\"",
+   "camara": "50 MP",
+   "bateria": "5.200 mAh",
+   "fondo": "violet",
+   "foto": "img/g06.webp",
+   "visible": true,
+   "opciones": []
+  }
+ ],
+ "envios": {
+  "metodos": {
+   "ca_dom": {
+    "activo": true,
+    "dias": ""
+   },
+   "ca_suc": {
+    "activo": true,
+    "dias": ""
+   },
+   "an_dom": {
+    "activo": true,
+    "dias": ""
+   },
+   "an_suc": {
+    "activo": true,
+    "dias": ""
+   }
+  },
+  "zonas": [
+   {
+    "nombre": "Mar del Plata",
+    "cp": "7600-7606",
+    "precios": {
+     "ca_dom": "",
+     "ca_suc": "",
+     "an_dom": "",
+     "an_suc": ""
+    }
+   },
+   {
+    "nombre": "CABA y Buenos Aires",
+    "cp": "1000-1999, 6000-6299, 6400-8199",
+    "precios": {
+     "ca_dom": "",
+     "ca_suc": "",
+     "an_dom": "",
+     "an_suc": ""
+    }
+   },
+   {
+    "nombre": "Centro y Litoral",
+    "cp": "2000-3999, 5000-5299, 5800-5999, 6300-6399",
+    "precios": {
+     "ca_dom": "",
+     "ca_suc": "",
+     "an_dom": "",
+     "an_suc": ""
+    }
+   },
+   {
+    "nombre": "Norte y Cuyo",
+    "cp": "4000-4999, 5300-5799",
+    "precios": {
+     "ca_dom": "",
+     "ca_suc": "",
+     "an_dom": "",
+     "an_suc": ""
+    }
+   },
+   {
+    "nombre": "Patagonia",
+    "cp": "8200-9999",
+    "precios": {
+     "ca_dom": "",
+     "ca_suc": "",
+     "an_dom": "",
+     "an_suc": ""
+    }
+   }
+  ]
+ }
+}</script>
+<script src="tienda.js"></script>
+<script src="banners.js"></script>
+<!--PREVIA--><script src="datos.js"></script>
+<script src="panel.js"></script>
+<script src="previa.js"></script><!--/PREVIA-->
+<script src="mayorista.js"></script>
+<script src="compra.js"></script>
+</body>
+</html>

@@ -51,7 +51,6 @@ function datos(){
  const c=(i,v,u)=>{$(i).hidden=!v;$(i).querySelector('b').textContent=v||'';$(i).href=u};
  const ig=String(x.instagram||'').replace(/[^\w.]/g,'');
  c('c-wa',x.telefono,wa('Hola Kove, tengo una consulta.'));c('c-ig',ig&&'@'+ig,'https://www.instagram.com/'+ig+'/');c('c-ma',x.mail,'mailto:'+encodeURIComponent(x.mail||'').replace('%40','@'));
- document.querySelectorAll('[data-desc]').forEach(x=>x.textContent=d?`${d}% off con transferencia`:'Equipos nuevos');
  $('pie').textContent='Imágenes ilustrativas.';
  document.querySelectorAll('[data-wa]').forEach(a=>a.href=wa(a.dataset.wa));
 }
@@ -68,14 +67,13 @@ function elegidos(){
  const precio=s=>(a,b)=>{const x=pr(a),y=pr(b);return x===null||y===null?(x===null)-(y===null):s*(x-y)},nombre=s=>(a,b)=>s*a.nombre.localeCompare(b.nombre,'es',{numeric:true});
  const f={barato:precio(1),caro:precio(-1),az:nombre(1),za:nombre(-1),nuevo:(a,b)=>(b.alta||0)-(a.alta||0)}[ord];return f?l.sort(f):l;
 }
-const ficha=p=>{const f=[['Pantalla',p.pantalla],['Cámara',p.camara],['Batería',p.bateria]].filter(x=>x[1]);return f.length?`<dl class="fic">${f.map(([a,b])=>`<div><dt>${a}</dt><dd>${h(b)}</dd></div>`).join('')}</dl>`:''};
 function lista(){
  const L=elegidos();$('nres').textContent=L.length===1?'1 equipo':`${L.length} equipos`;$('gar').hidden=L.length<2;$('lim').hidden=!(busca.trim()||mem||soloHay||marca!=='Todos');
  $('list').innerHTML=L.map(p=>{
   const o=ops(p),e=elegida(p)||conPrecio(p)[0],d=desc();
-  return `<article class="card"><div class="pic${e&&d?' con':''}" style="background:var(--${fondos.includes(p.fondo)?p.fondo:'blue'})">${(F=>`<div class="gal${F.length>1?' v':''}">${F.map((x,i)=>`<span><img src="${h(foto(x))}" alt="${h(p.nombre)}${F.length>1?`, foto ${i+1} de ${F.length}`:''}" ${i?'loading="lazy"':''}></span>`).join('')}</div>${F.length>1?`<div class="pts">${F.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div><button class="fle" type="button" data-g="-1" aria-label="Foto anterior de ${h(p.nombre)}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="fle" type="button" data-g="1" aria-label="Foto siguiente de ${h(p.nombre)}"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`:''}`)(fotos(p))}${e&&d?`<div class="ah"><span>Ahorrás ${pesos(e.precio-transf(+e.precio))}</span></div>`:''}</div><h3>${h(p.nombre)}</h3>${ficha(p)}`
+  return `<article class="card"><div class="pic" style="background:var(--${fondos.includes(p.fondo)?p.fondo:'blue'})">${(F=>`<div class="gal${F.length>1?' v':''}">${F.map((x,i)=>`<span><img src="${h(foto(x))}" alt="${h(p.nombre)}${F.length>1?`, foto ${i+1} de ${F.length}`:''}" ${i?'loading="lazy"':''}></span>`).join('')}</div>${F.length>1?`<div class="pts">${F.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div><button class="fle" type="button" data-g="-1" aria-label="Foto anterior de ${h(p.nombre)}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="fle" type="button" data-g="1" aria-label="Foto siguiente de ${h(p.nombre)}"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`:''}`)(fotos(p))}</div><h3>${h(p.nombre)}</h3>`
   +(o.length>1?`<select id="op-${h(p.id)}" data-sel="${h(p.id)}" aria-label="Memoria y color de ${h(p.nombre)}">${o.map(x=>`<option${x===e?' selected':''} value="${h(nom(x))}">${h(nom(x))}</option>`).join('')}</select>`:e&&nom(e)?`<p class="una">${h(nom(e))}</p>`:'')
-  +(e?`<div class="precio">${d?`<span>Con transferencia</span><strong>${pesos(transf(+e.precio))}</strong><p class="mp">Mercado Pago <b>${pesos(e.precio)}</b></p>`:`<strong>${pesos(e.precio)}</strong>`}${p.ejemplo?'<em>Precio de ejemplo</em>':''}</div>`:'')
+  +(e?`<div class="precio"><b>${pesos(e.precio)}</b>${d?`<span>${d}% Off Transferencia</span><strong>${pesos(transf(+e.precio))}</strong>`:''}${p.ejemplo?'<em>Precio de ejemplo</em>':''}</div>`:'')
   +`<div class="act">${o.length?`<button class="btn" type="button" data-add="${h(p.id+'|'+nom(e))}">Agregar al carrito</button>`:`<button class="btn" type="button" disabled>${e?'Sin stock':'Próximamente'}</button>`}</div></article>`}).join('')||(visibles().length?'<p style="grid-column:1/-1">No encontramos equipos con esos filtros.<br><button class="btn" type="button" data-limpiar style="margin-top:14px">Ver todos</button></p>':'<p>Pronto vas a ver los equipos acá.</p>');
 }
 function carrito(avisar=true){
@@ -86,7 +84,7 @@ function carrito(avisar=true){
  if(l.length){const b=envios(cp)[0];$('tot').innerHTML+=`<p style="font-weight:400;font-size:14px;color:var(--soft);margin-top:8px">${b&&b.precio!=null?`Envío ${b.precio?'desde '+pesos(b.precio):'gratis'} para el código postal ${cp}.`:'El envío lo elegís en el próximo paso.'}</p>`}
  $('send').hidden=!l.length;
  const p=visibles().find(p=>ops(p).length),e=p&&elegida(p);
- const dd=desc();$('demo').innerHTML=e?`<div class="eq"><img src="${h(foto(fotos(p)[0]))}" alt="${h(p.nombre)}"><div><p>Con transferencia</p><b>${pesos(transf(+e.precio))}</b><p>Con Mercado Pago</p><b>${pesos(e.precio)}</b></div></div><p class="pie">${h(p.nombre)}${dd?`: ahorrás ${pesos(e.precio-transf(+e.precio))}`:''}${p.ejemplo?' (precio de ejemplo)':''}</p>`:`<div class="eq" style="grid-template-columns:1fr"><div><p>Transferencia</p><b>${dd?dd+'% off':'Alias o CBU'}</b><p>Mercado Pago</p><b>Tarjeta o dinero en cuenta</b></div></div>`;
+ $('demo').innerHTML=e?`<div><p>${h(p.nombre)} con transferencia</p><b>${pesos(transf(+e.precio))}</b><p>${desc()?`Ahorrás ${pesos(e.precio-transf(+e.precio))}`:'Mismo precio'}${p.ejemplo?' (precio de ejemplo)':''}</p></div><div><p>Con Mercado Pago</p><b>${pesos(e.precio)}</b><p>Tarjeta o dinero en cuenta</p></div>`:'<div><p>Transferencia</p><b>'+desc()+'% off</b></div><div><p>Mercado Pago</p><b>Tarjeta o dinero en cuenta</b></div>';
  if(avisar)oyentes.forEach(f=>f());
 }
 const guardar=()=>{try{localStorage.setItem('kove-carrito',JSON.stringify(cart))}catch(e){}};

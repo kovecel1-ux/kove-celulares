@@ -43,6 +43,8 @@ function form(){
 function fin(p){
  terminado=true;if(!pg().previa&&(p.pago==='transferencia'||p.estado==='pagado'))window.medir?.('purchase',{transaction_id:p.n,value:p.total,currency:'ARS'});
  const tr=p.pago==='transferencia',d=p.datos||{},pago=p.estado==='pagado'||p.estado==='enviado'||p.estado==='entregado';
+ // Compra terminada: los datos personales no quedan en el navegador. Si falta pagar en Mercado Pago se conservan para reintentar.
+ if(tr||pago){v={};try{sessionStorage.removeItem('kove-compra')}catch(e){}}
  const tit=pago?'¡Gracias por tu compra!':p.estado==='cancelado'?'Este pedido está cancelado':tr?'Recibimos tu pedido':'Tu pago todavía no figura aprobado';
  const txt=pago?`Recibimos el pago de ${pesos(p.total)}. Te avisamos cuando despachemos tu equipo.`:p.estado==='cancelado'?'Si necesitás ayuda, escribinos.':tr?'Para terminar, hacé la transferencia con estos datos y mandanos el comprobante.':'Si ya pagaste, puede tardar unos minutos en confirmarse. Si no terminaste el pago, podés volver a intentarlo.';
  const f=tr&&!pago&&p.estado!=='cancelado'?[['Total a transferir',pesos(p.total)],['Alias o CBU',d.alias],['Titular',d.titular],['Banco',d.banco]].filter(x=>x[1]):[];

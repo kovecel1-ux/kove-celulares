@@ -235,6 +235,7 @@ footer{background:var(--navy);color:#fff;padding-block:clamp(44px,6vw,80px) 28px
 #aviso{position:fixed;left:16px;bottom:16px;z-index:6;width:min(420px,100% - 32px);background:#fff;color:var(--ink);border:2px solid var(--navy);border-radius:20px;padding:18px 20px;font-size:15px}
 #aviso div{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}#aviso .btn{min-height:44px;padding:8px 20px;font-size:15px}
 @media(max-width:640px){#aviso:not([hidden])+#wa-fijo{display:none}}
+body:has(#aviso:not([hidden])){padding-bottom:270px}
 </style>
 <section id="aviso" aria-label="Aviso de cookies" hidden><p><span id="av-txt"></span> <a href="privacidad.html#cookies">Más información</a></p><div><button class="btn" id="av-si" type="button">Entendido</button><button class="btn o" id="av-no" type="button" hidden>Rechazar</button></div></section>
 <a id="wa-fijo" data-wa="Hola Kove, tengo una consulta." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><img src="img/whatsapp.svg" alt=""></a>

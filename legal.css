@@ -1,0 +1,11 @@
+@font-face{font-family:Inter;src:url(fuentes/inter.woff2) format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:Montserrat;src:url(fuentes/montserrat.woff2) format("woff2");font-weight:700 800;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#0b0a1f;font:17px/1.65 Inter,system-ui,sans-serif}
+header{background:#0d0666;padding:18px max(16px,4vw)}header a{display:inline-block}header img{display:block;width:112px;height:auto}
+main{max-width:760px;margin:auto;padding:clamp(32px,6vw,64px) 16px 72px}
+h1,h2{font-family:Montserrat,Inter,sans-serif;line-height:1.15;text-wrap:balance}h1{font-size:clamp(32px,6vw,48px);margin:0 0 12px}h2{font-size:23px;margin:40px 0 10px}
+p,ul{margin:0 0 14px}li{margin-bottom:6px}a{color:#2b30ff;text-underline-offset:4px}mark{background:#ffe98a;padding:1px 4px}
+.btn{display:inline-flex;align-items:center;min-height:48px;margin-top:14px;padding:10px 24px;border-radius:99px;background:#2b30ff;color:#fff;font-weight:600;text-decoration:none}.btn:hover{background:#0d0666}
+:focus-visible{outline:3px solid #2b30ff;outline-offset:3px}header :focus-visible{outline-color:#fff}
+footer{border-top:1px solid #dcdcf2;padding:20px 16px;text-align:center;font-size:15px}footer a{display:inline-block;padding:10px}

@@ -16,6 +16,6 @@ traer();
 const u=await window.claude?.use?.('user');
 if(!((await u?.canEdit?.())??false))return;
 Comprar.edita=true;$('irpanel').hidden=false;
-$('irpanel').addEventListener('click',()=>{tienda.forEach(x=>x.hidden=true);$('compra').hidden=$('mayorista').hidden=true;$('panel').hidden=false;scrollTo({top:0,behavior:'instant'});
+$('irpanel').addEventListener('click',async()=>{if(!window.Panel)await new Promise((s,n)=>{const e=document.createElement('script');e.src='panel.js';e.onload=s;e.onerror=n;document.head.append(e)});tienda.forEach(x=>x.hidden=true);$('compra').hidden=$('mayorista').hidden=true;$('panel').hidden=false;scrollTo({top:0,behavior:'instant'});
  Panel.abrir($('panel'),Datos,{nota:'Vista de prueba: acá entrás directo porque sos el dueño de la página. En la web final, esta pantalla pide mail y contraseña.',verTienda(){$('panel').hidden=true;$('panel').innerHTML='';tienda.forEach(x=>x.hidden=false);if(['#compra','#mayorista'].includes(location.hash))location.hash='equipos';else Compra.ruta();scrollTo({top:0,behavior:'instant'});traer()}})});
 })();

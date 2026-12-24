@@ -28,6 +28,14 @@
       "skillPath": "skills/ponytail/SKILL.md",
       "source": "dietrichgebert/ponytail",
       "sourceType": "github"
+    },
+    "security-review": {
+      "commit": "6bc9c0e69772c3511c424a063e78f396566927dd",
+      "computedHash": "4af8c6b37142b46cbbca40d5f5e6c505699b8785486a7306faf1b79dcce7ff47",
+      "installMode": "copy",
+      "skillPath": "skills/security-review/SKILL.md",
+      "source": "getsentry/skills",
+      "sourceType": "github"
     }
   },
   "version": 2

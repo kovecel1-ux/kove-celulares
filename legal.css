@@ -9,3 +9,4 @@ p,ul{margin:0 0 14px}li{margin-bottom:6px}a{color:#2b30ff;text-underline-offset:
 .btn{display:inline-flex;align-items:center;min-height:48px;margin-top:14px;padding:10px 24px;border-radius:99px;background:#2b30ff;color:#fff;font-weight:600;text-decoration:none}.btn:hover{background:#0d0666}
 :focus-visible{outline:3px solid #2b30ff;outline-offset:3px}header :focus-visible{outline-color:#fff}
 footer{border-top:1px solid #dcdcf2;padding:20px 16px;text-align:center;font-size:15px}footer a{display:inline-block;padding:10px}
+nav ol{columns:2 260px;margin:24px 0 0;padding:18px 20px 12px 42px;background:#f0f0ff;border-radius:18px}

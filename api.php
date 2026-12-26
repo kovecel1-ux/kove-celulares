@@ -27,7 +27,9 @@ function limpiarProducto(array $p): array {
     foreach (['nombre' => 80, 'marca' => 30, 'pantalla' => 40, 'camara' => 40, 'bateria' => 40] as $k => $m) $r[$k] = texto($p[$k] ?? '', $m);
     exigir($r['nombre'] !== '' && $r['marca'] !== '', 'Completá el nombre y la marca.');
     $foto = fn($f) => is_string($f) && preg_match('#^(img|fotos)/[\w./-]+$#', $f) && !str_contains($f, '..');
-    $r['fotos'] = array_slice(array_values(array_filter(is_array($p['fotos'] ?? 0) ? $p['fotos'] : [$p['foto'] ?? ''], $foto)), 0, 8); $r['foto'] = $r['fotos'][0] ?? '';
+    $r['fotos'] = $r['fcolor'] = [];
+    foreach (is_array($p['fotos'] ?? 0) ? array_values($p['fotos']) : [$p['foto'] ?? ''] as $i => $f) if ($foto($f) && count($r['fotos']) < 40) { $r['fotos'][] = $f; $r['fcolor'][] = texto($p['fcolor'][$i] ?? '', 40); }
+    $r['foto'] = $r['fotos'][0] ?? '';
     $r['ficha'] = [];
     foreach (array_slice(is_array($p['ficha'] ?? 0) ? $p['ficha'] : [], 0, 50) as $x) if (is_array($x) && ($k = texto($x['n'] ?? '', 40)) !== '' && ($v = texto($x['v'] ?? '', 200)) !== '') $r['ficha'][] = ['n' => $k, 'v' => $v];
     $r['opciones'] = [];

@@ -25,14 +25,20 @@ function envio(){
  const c=$('fi-met');if(!c)return;const l=Tienda.envios(cp);
  c.innerHTML=l.length?l.map(m=>`<p><span>${h(m.empresa)}<small>${h([m.modo,m.dias].filter(Boolean).join(' · '))}</small></span><b>${Tienda.costo(m.precio)}</b></p>`).join('')+(Tienda.ejemploEnvio()?'<em>Costos de envío de ejemplo</em>':''):cp?'<p>Coordinamos el envío por WhatsApp.</p>':'';
 }
+// Muestra las fotos del color elegido
+let vistas='';
+function fotosDe(){
+ const p=equipo(),c=$('fi-fot');if(!p||!c)return;const col=actual(p).color,F=Tienda.fotos(p,col);if(c.innerHTML&&vistas===F.join())return;vistas=F.join();
+ c.innerHTML=`<div class="pic f-${Tienda.fondo(p)}">${Tienda.galeria(p,false,col).replaceAll('data-src=','src=')}</div>${F.length>1?`<div class="mini">${F.map((f,i)=>`<button type="button" class="f-${Tienda.fondo(p)}${i?'':' on'}" data-mini="${i}" aria-label="Ver foto ${i+1}"><img src="${h(Tienda.fotoOk(f))}" alt=""></button>`).join('')}</div>`:''}`;
+}
 function marcar(){const g=$('fi').querySelector('.gal');if(!g)return;const i=Math.round(g.scrollLeft/(g.clientWidth||1));$('fi').querySelectorAll('.mini button').forEach((b,k)=>b.classList.toggle('on',k===i))}
 function pintar(){
  const p=equipo();
  if(!p){$('fi').innerHTML='<button class="volver" type="button">Volver a los equipos</button><h1 style="margin-top:20px">Este equipo no está disponible</h1><p style="margin-top:12px">Puede que ya no lo tengamos. Mirá los otros equipos de la tienda.</p>';return}
- const F=Tienda.fotos(p),O=opciones(p),cols=unicos(O.map(o=>o.color)),mems=unicos(O.map(mem));
+ const O=opciones(p),cols=unicos(O.map(o=>o.color)),mems=unicos(O.map(mem));
  const filas=[mems.length&&{n:'Memoria',v:mems.join(' / ')},cols.length&&{n:cols.length>1?'Colores':'Color',v:cols.join(', ')},...(p.ficha||[]).filter(x=>!(cols.length&&/^color(es)?$/i.test(x.n)))].filter(Boolean);
- $('fi').innerHTML=`<button class="volver" type="button">Volver a los equipos</button><div class="dos"><div><div class="pic f-${Tienda.fondo(p)}">${Tienda.galeria(p).replaceAll('data-src=','src=')}</div>${F.length>1?`<div class="mini">${F.map((f,i)=>`<button type="button" class="f-${Tienda.fondo(p)}${i?'':' on'}" data-mini="${i}" aria-label="Ver foto ${i+1}"><img src="${h(Tienda.fotoOk(f))}" alt=""></button>`).join('')}</div>`:''}</div><div><div id="fi-lado"></div><div id="fi-env"><label>Calculá tu envío<input id="fi-cp" value="${h(cp)}" inputmode="numeric" autocomplete="postal-code" maxlength="8" placeholder="Código postal"></label><div id="fi-met" aria-live="polite"></div></div></div></div>${filas.length?`<div id="fi-car"><h2>Características</h2><dl>${filas.map(x=>`<div><dt>${h(x.n)}</dt><dd>${h(x.v)}</dd></div>`).join('')}</dl><p>Datos del fabricante. Pueden variar según la versión.</p></div>`:''}`;
- document.title=`${p.nombre} | Kove`;lado();envio();
+ $('fi').innerHTML=`<button class="volver" type="button">Volver a los equipos</button><div class="dos"><div id="fi-fot"></div><div><div id="fi-lado"></div><div id="fi-env"><label>Calculá tu envío<input id="fi-cp" value="${h(cp)}" inputmode="numeric" autocomplete="postal-code" maxlength="8" placeholder="Código postal"></label><div id="fi-met" aria-live="polite"></div></div></div></div>${filas.length?`<div id="fi-car"><h2>Características</h2><dl>${filas.map(x=>`<div><dt>${h(x.n)}</dt><dd>${h(x.v)}</dd></div>`).join('')}</dl><p>Datos del fabricante. Pueden variar según la versión.</p></div>`:''}`;
+ document.title=`${p.nombre} | Kove`;fotosDe();lado();envio();
 }
 $('fi').addEventListener('click',e=>{
  if(e.target.closest('.volver')){if(propia)history.back();else location.hash='equipos';return}
@@ -41,7 +47,7 @@ $('fi').addEventListener('click',e=>{
  const p=equipo(),a=actual(p),{k,v}=b.dataset,esMem=k==='Memoria',L=opciones(p).filter(o=>(esMem?mem(o):o.color)===v),igual=o=>esMem?o.color===a.color:mem(o)===mem(a);
  // Mantiene lo otro que ya estaba elegido, si existe y hay stock
  const n=L.find(o=>igual(o)&&Tienda.cupo(o)>0)||L.find(o=>Tienda.cupo(o)>0);if(!n)return;
- Tienda.elegir(p.id,Tienda.nom(n));lado();[...$('fi').querySelectorAll('[data-k]')].find(x=>x.dataset.k===k&&x.dataset.v===v)?.focus();
+ Tienda.elegir(p.id,Tienda.nom(n));fotosDe();lado();[...$('fi').querySelectorAll('[data-k]')].find(x=>x.dataset.k===k&&x.dataset.v===v)?.focus();
 });
 document.addEventListener('scroll',e=>{if(e.target.closest?.('#ficha'))marcar()},{passive:true,capture:true});
 $('fi').addEventListener('input',e=>{if(e.target.id!=='fi-cp')return;const c=Tienda.leerCp(e.target.value);if(c!==cp){cp=c;if(c)Tienda.ponerCp(c);envio()}});

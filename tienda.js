@@ -69,11 +69,12 @@ function elegidos(){
 }
 // Las fotos extra se cargan recién cuando el equipo aparece en pantalla
 const verFotos=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){verFotos.unobserve(e.target);e.target.querySelectorAll('[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')})}}),{threshold:.35});
+const galeria=(p,lento)=>(F=>`<div class="gal${F.length>1?' v':''}">${F.map((x,i)=>`<span><img ${i?'data-':''}src="${h(foto(x))}" alt="${h(p.nombre)}${F.length>1?`, foto ${i+1} de ${F.length}`:''}" ${!i&&lento?'loading="lazy"':''}></span>`).join('')}</div>${F.length>1?`<div class="pts">${F.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div><button class="fle" type="button" data-g="-1" aria-label="Foto anterior de ${h(p.nombre)}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="fle" type="button" data-g="1" aria-label="Foto siguiente de ${h(p.nombre)}"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`:''}`)(fotos(p));
 function lista(){
  const L=elegidos();$('nres').textContent=L.length===1?'1 equipo':`${L.length} equipos`;$('gar').hidden=L.length<2;$('lim').hidden=!(busca.trim()||mem||soloHay||marca!=='Todos');
  $('list').innerHTML=L.map((p,n)=>{
   const o=ops(p),e=elegida(p)||conPrecio(p)[0],d=desc();
-  return `<article class="card"><div class="pic f-${fondos.includes(p.fondo)?p.fondo:'blue'}">${(F=>`<div class="gal${F.length>1?' v':''}">${F.map((x,i)=>`<span><img ${i?'data-':''}src="${h(foto(x))}" alt="${h(p.nombre)}${F.length>1?`, foto ${i+1} de ${F.length}`:''}" ${!i&&n>3?'loading="lazy"':''}></span>`).join('')}</div>${F.length>1?`<div class="pts">${F.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div><button class="fle" type="button" data-g="-1" aria-label="Foto anterior de ${h(p.nombre)}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="fle" type="button" data-g="1" aria-label="Foto siguiente de ${h(p.nombre)}"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`:''}`)(fotos(p))}</div><h3>${h(p.nombre)}</h3>`
+  return `<article class="card"><div class="pic f-${fondos.includes(p.fondo)?p.fondo:'blue'}">${galeria(p,n>3)}</div><h3><a href="#equipo-${h(p.id)}">${h(p.nombre)}</a></h3>`
   +(o.length>1?`<select id="op-${h(p.id)}" data-sel="${h(p.id)}" aria-label="Memoria y color de ${h(p.nombre)}">${o.map(x=>`<option${x===e?' selected':''} value="${h(nom(x))}">${h(nom(x))}</option>`).join('')}</select>`:e&&nom(e)?`<p class="una">${h(nom(e))}</p>`:'')
   +(e?`<div class="precio"><b>${pesos(e.precio)}</b>${d?`<span>${d}% Off Transferencia</span><strong>${pesos(transf(+e.precio))}</strong>`:''}${p.ejemplo?'<em>Precio de ejemplo</em>':''}</div>`:'')
   +`<div class="act">${o.length?`<button class="btn" type="button" data-add="${h(p.id+'|'+nom(e))}">Agregar al carrito</button>`:`<button class="btn" type="button" disabled>${e?'Sin stock':'Próximamente'}</button>`}</div></article>`}).join('')||(visibles().length?'<p style="grid-column:1/-1">No encontramos equipos con esos filtros.<br><button class="btn" type="button" data-limpiar style="margin-top:14px">Ver todos</button></p>':'<p>Pronto vas a ver los equipos acá.</p>');
@@ -91,8 +92,8 @@ function carrito(avisar=true){
  if(avisar)oyentes.forEach(f=>f());
 }
 const guardar=()=>{try{localStorage.setItem('kove-carrito',JSON.stringify(cart))}catch(e){}};
-$('list').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=b.parentElement.querySelector('.gal'),n=g.children.length,i=Math.round(g.scrollLeft/g.clientWidth);g.scrollTo({left:(i+ +b.dataset.g+n)%n*g.clientWidth,behavior:'smooth'})});
-$('list').addEventListener('scroll',e=>{const g=e.target;if(!g.classList?.contains('gal'))return;const i=Math.round(g.scrollLeft/g.clientWidth);g.parentElement.querySelectorAll('.pts i').forEach((x,k)=>x.classList.toggle('on',k===i))},{passive:true,capture:true});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=b.parentElement.querySelector('.gal'),n=g.children.length,i=Math.round(g.scrollLeft/g.clientWidth);g.scrollTo({left:(i+ +b.dataset.g+n)%n*g.clientWidth,behavior:'smooth'})});
+document.addEventListener('scroll',e=>{const g=e.target;if(!g.classList?.contains('gal'))return;const i=Math.round(g.scrollLeft/g.clientWidth);g.parentElement.querySelectorAll('.pts i').forEach((x,k)=>x.classList.toggle('on',k===i))},{passive:true,capture:true});
 const alCatalogo=()=>{if(document.querySelector('main').hidden){location.hash='equipos';return}const y=$('equipos').getBoundingClientRect().top,tope=document.querySelector('header').offsetHeight;if(y<tope-60||y>tope+140)$('equipos').scrollIntoView()};
 $('q').addEventListener('input',e=>{busca=e.target.value;lista();if(busca.trim())alCatalogo()});
 $('qf').addEventListener('submit',e=>{e.preventDefault();alCatalogo();$('q').blur()});
@@ -109,7 +110,8 @@ addEventListener('click',e=>{if(!$('mn').hidden&&!e.target.closest('#mn,#mb')&&e
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('mn').hidden){menu(false);$('mb').focus()}});
 $('f').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;marca=b.dataset.b;filtros();lista();$('f').querySelector('[aria-pressed=true]').focus()});
 $('list').addEventListener('change',e=>{const s=e.target.closest('[data-sel]');if(!s)return;sel[s.dataset.sel]=s.value;lista();$(s.id).focus()});
-$('list').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const k=b.dataset.add;cart[k]=Math.min(99,(lineas().find(x=>x.k===k)?.q||0)+1);guardar();carrito();$('d').showModal()});
+$('list').addEventListener('click',e=>{const x=e.target.closest('.pic');if(x&&!e.target.closest('button'))x.parentElement.querySelector('h3 a').click()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const k=b.dataset.add;cart[k]=Math.min(99,(lineas().find(x=>x.k===k)?.q||0)+1);guardar();carrito();$('d').showModal()});
 $('items').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const{i,q}=b.dataset,x=lineas().find(x=>x.k===i);cart[i]=(x?x.q:0)+ +q;if(cart[i]<1)delete cart[i];guardar();carrito();([...$('items').querySelectorAll('[data-q]')].find(x=>x.dataset.i===i&&x.dataset.q===q&&!x.disabled)||$('close')).focus()});
 $('open').addEventListener('click',()=>$('d').showModal());
 $('close').addEventListener('click',()=>$('d').close());
@@ -119,5 +121,5 @@ addEventListener('claude:export',e=>e.detail.setRows('#list',visibles().flatMap(
 const alM=[];
 const mostrar=c=>{cat=c;datos();filtros();lista();carrito();alM.forEach(f=>f())};
 const base=JSON.parse($('cat').textContent);mostrar(base);
-return{alMostrar:f=>alM.push(f),visibles,wa,foto:p=>foto(fotos(p)[0]),alCotizar:f=>avisos.push(f),mostrar,base,envios,costo,leerCp,ponerCp,cp:()=>cp,ejemploEnvio:()=>!!cat.envios?.ejemplo,h,pesos,totales,desc,tienda:t,pagos:()=>cat.pagos||{},vaciar(){cart={};guardar();carrito()},alCambiar:f=>oyentes.push(f)};
+return{galeria,fotos,fotoOk:foto,fondo:p=>fondos.includes(p.fondo)?p.fondo:'blue',nom,cupo,conPrecio,transf,elegida:p=>ops(p).find(o=>nom(o)===sel[p.id])||elegida(p)||conPrecio(p)[0],elegir(id,n){sel[id]=n;lista()},alMostrar:f=>alM.push(f),visibles,wa,foto:p=>foto(fotos(p)[0]),alCotizar:f=>avisos.push(f),mostrar,base,envios,costo,leerCp,ponerCp,cp:()=>cp,ejemploEnvio:()=>!!cat.envios?.ejemplo,h,pesos,totales,desc,tienda:t,pagos:()=>cat.pagos||{},vaciar(){cart={};guardar();carrito()},alCambiar:f=>oyentes.push(f)};
 })();

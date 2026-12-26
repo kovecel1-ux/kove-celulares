@@ -174,6 +174,25 @@ dt{font-size:13px;color:var(--soft)}dd{margin:0;font-weight:600;font-size:15px;w
 </div></section>
 </main>
 <style>
+#ficha{padding-block:clamp(14px,2vw,26px) clamp(48px,6vw,88px);min-height:70vh}
+#ficha .volver{background:none;border:0;padding:12px 0;min-height:44px;font:600 16px Inter,sans-serif;color:var(--blue);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+#ficha .dos{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start;margin-top:8px}
+#ficha .pic{height:clamp(320px,46vw,560px);border-radius:28px}#ficha .gal span{padding:36px 36px 48px}
+.mini{display:flex;gap:10px;margin-top:12px;overflow-x:auto;padding:4px;margin-inline:-4px}.mini button{flex:none;width:76px;height:76px;padding:8px;border:3px solid transparent;border-radius:16px;cursor:pointer;background-origin:border-box}.mini button.on{outline:3px solid var(--blue);outline-offset:1px}.mini img{width:100%;height:100%;object-fit:contain}
+#ficha h1{font-size:clamp(28px,3.6vw,44px)}#ficha .marca{color:var(--soft);font-weight:600;margin-bottom:6px}
+#ficha .precio{text-align:left;margin:18px 0 22px}#ficha .precio b{font-size:24px}#ficha .precio strong{font-size:clamp(30px,3.6vw,40px)}
+.elige{border:0;padding:0;margin:0 0 18px}.elige legend{font-weight:600;padding:0;margin-bottom:8px}.elige div{display:flex;flex-wrap:wrap;gap:10px}
+.elige button{min-height:48px;padding:8px 18px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--navy);font:600 16px Inter,sans-serif;cursor:pointer}.elige button:hover{border-color:var(--blue)}.elige button[aria-pressed=true]{border-color:var(--blue);background:var(--wash)}.elige button:disabled{opacity:.65;cursor:default;border-color:var(--line)}.elige button small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+#fi-add{width:100%;min-height:56px;font-size:18px}#fi-add:disabled{background:var(--wash);color:var(--soft);cursor:default}#ficha .preg{width:100%;margin-top:10px}
+#fi-env{background:var(--wash);border-radius:20px;padding:18px 20px;margin-top:22px}#fi-env label{font-weight:600}#fi-env input{display:block;width:150px;min-height:48px;margin-top:6px;padding:8px 12px;border:2px solid #c9c9e6;border-radius:10px;background:#fff;color:var(--ink);font:400 16px Inter,sans-serif}
+#fi-met p{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid #d4d5fb;font-size:15px}#fi-met p:first-child{margin-top:14px}#fi-met small{display:block;color:var(--soft);font-size:14px}#fi-met b{white-space:nowrap}#fi-met em{display:block;font-style:normal;font-size:14px;color:var(--soft)}
+#fi-car{margin-top:clamp(36px,5vw,64px)}#fi-car h2{font-size:clamp(24px,3vw,34px);margin-bottom:16px}#fi-car dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,60px)}
+#fi-car dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}#fi-car dt{font-size:15px}#fi-car dd{white-space:normal;overflow-wrap:anywhere}#fi-car>p{margin-top:16px;font-size:14px;color:var(--soft)}
+.card .pic{cursor:pointer}.card h3 a{text-decoration:none}.card h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){#ficha .dos,#fi-car dl{grid-template-columns:minmax(0,1fr)}#ficha .pic{height:min(96vw,420px);border-radius:22px}.mini button{width:62px;height:62px;border-radius:13px}}
+</style>
+<section id="ficha" hidden><div class="in" id="fi"></div></section>
+<style>
 #compra{max-width:1120px;margin:auto;padding:clamp(28px,4vw,56px) max(16px,4vw) 72px;min-height:70vh}
 #compra .volver{background:none;border:0;padding:12px 0;min-height:44px;font:600 16px Inter,sans-serif;color:var(--blue);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 #compra .dos{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:22px}
@@ -257,401 +276,31 @@ dialog[open]{display:flex;flex-direction:column}
 
 <div id="panel" hidden></div>
 <script type="application/json" id="cat">
-{
- "tienda": {
-  "descuento": 25,
-  "whatsapp": "5492236950144",
-  "telefono": "+54 9 223 695-0144",
-  "instagram": "kove_ar",
-  "mail": "kovecel1@gmail.com",
-  "garantia": "con garantía",
-  "envios": "Envíos a todo el país",
-  "mayor_min": ""
- },
- "productos": [
-  {
-   "id": "note15pro",
-   "orden": 1,
-   "marca": "Xiaomi",
-   "nombre": "Redmi Note 15 Pro 5G",
-   "pantalla": "6,83\"",
-   "camara": "200 MP",
-   "bateria": "6.580 mAh",
-   "fondo": "violet",
-   "foto": "img/note15pro.webp",
-   "visible": true,
-   "opciones": [],
-   "fotos": [
-    "img/note15pro.webp",
-    "img/note15pro-2.webp",
-    "img/note15pro-3.webp",
-    "img/note15pro-4.webp"
-   ]
-  },
-  {
-   "id": "a17",
-   "orden": 2,
-   "marca": "Samsung",
-   "nombre": "Samsung Galaxy A17",
-   "pantalla": "6,7\"",
-   "camara": "50 MP",
-   "bateria": "5.000 mAh",
-   "fondo": "grad",
-   "foto": "img/a17.webp",
-   "visible": true,
-   "opciones": [],
-   "fotos": [
-    "img/a17.webp",
-    "img/a17-2.webp",
-    "img/a17-3.webp",
-    "img/a17-4.webp"
-   ]
-  },
-  {
-   "id": "a16-5g",
-   "orden": 3,
-   "marca": "Samsung",
-   "nombre": "Samsung Galaxy A16 5G",
-   "pantalla": "6,7\"",
-   "camara": "50 MP",
-   "bateria": "5.000 mAh",
-   "fondo": "navy",
-   "foto": "img/a16-5g.webp",
-   "visible": true,
-   "opciones": [],
-   "fotos": [
-    "img/a16-5g.webp",
-    "img/a16-5g-2.webp",
-    "img/a16-5g-3.webp",
-    "img/a16-5g-4.webp"
-   ]
-  },
-  {
-   "id": "g15",
-   "orden": 4,
-   "marca": "Motorola",
-   "nombre": "Motorola Moto G15",
-   "pantalla": "6,72\"",
-   "camara": "50 MP",
-   "bateria": "5.200 mAh",
-   "fondo": "blue",
-   "foto": "img/g15.webp",
-   "visible": true,
-   "opciones": [],
-   "fotos": [
-    "img/g15.webp",
-    "img/g15-2.webp",
-    "img/g15-3.webp",
-    "img/g15-4.webp"
-   ]
-  },
-  {
-   "id": "note17",
-   "orden": 5,
-   "marca": "Xiaomi",
-   "nombre": "Redmi Note 17",
-   "pantalla": "",
-   "camara": "",
-   "bateria": "",
-   "fondo": "grad",
-   "foto": "img/note17.webp",
-   "visible": true,
-   "opciones": [],
-   "fotos": [
-    "img/note17.webp",
-    "img/note17-2.webp",
-    "img/note17-3.webp",
-    "img/note17-4.webp"
-   ]
-  },
-  {
-   "id": "a37",
-   "orden": 6,
-   "marca": "Samsung",
-   "nombre": "Samsung Galaxy A37 5G",
-   "pantalla": "",
-   "camara": "",
-   "bateria": "",
-   "fondo": "violet",
-   "foto": "img/a37.webp",
-   "visible": true,
-   "opciones": [],
-   "fotos": [
-    "img/a37.webp",
-    "img/a37-2.webp",
-    "img/a37-3.webp",
-    "img/a37-4.webp"
-   ]
-  },
-  {
-   "id": "note15",
-   "orden": 7,
-   "marca": "Xiaomi",
-   "nombre": "Redmi Note 15",
-   "pantalla": "",
-   "camara": "",
-   "bateria": "",
-   "fondo": "blue",
-   "foto": "img/note15.webp",
-   "visible": true,
-   "opciones": [],
-   "fotos": [
-    "img/note15.webp",
-    "img/note15-2.webp",
-    "img/note15-3.webp",
-    "img/note15-4.webp"
-   ]
-  },
-  {
-   "id": "g05",
-   "orden": 8,
-   "marca": "Motorola",
-   "nombre": "Motorola Moto G05",
-   "pantalla": "",
-   "camara": "",
-   "bateria": "",
-   "fondo": "navy",
-   "foto": "img/g05.webp",
-   "visible": true,
-   "opciones": [],
-   "fotos": [
-    "img/g05.webp",
-    "img/g05-2.webp",
-    "img/g05-3.webp",
-    "img/g05-4.webp"
-   ]
-  },
-  {
-   "id": "a07",
-   "orden": 9,
-   "marca": "Samsung",
-   "nombre": "Samsung Galaxy A07",
-   "pantalla": "",
-   "camara": "",
-   "bateria": "",
-   "fondo": "navy",
-   "foto": "img/a07.webp",
-   "visible": true,
-   "opciones": [],
-   "fotos": [
-    "img/a07.webp",
-    "img/a07-2.webp",
-    "img/a07-3.webp",
-    "img/a07-4.webp"
-   ]
-  },
-  {
-   "id": "redmi15c",
-   "orden": 10,
-   "marca": "Xiaomi",
-   "nombre": "Redmi 15C",
-   "pantalla": "6,9\"",
-   "camara": "50 MP",
-   "bateria": "6.000 mAh",
-   "fondo": "grad",
-   "foto": "img/redmi15c.webp",
-   "visible": true,
-   "opciones": [],
-   "fotos": [
-    "img/redmi15c.webp",
-    "img/redmi15c-2.webp",
-    "img/redmi15c-3.webp"
-   ]
-  },
-  {
-   "id": "a06",
-   "orden": 11,
-   "marca": "Samsung",
-   "nombre": "Samsung Galaxy A06",
-   "pantalla": "6,7\"",
-   "camara": "50 MP",
-   "bateria": "5.000 mAh",
-   "fondo": "violet",
-   "foto": "img/a06.webp",
-   "visible": true,
-   "opciones": [],
-   "fotos": [
-    "img/a06.webp",
-    "img/a06-2.webp",
-    "img/a06-3.webp",
-    "img/a06-4.webp"
-   ]
-  },
-  {
-   "id": "c85",
-   "orden": 12,
-   "marca": "Xiaomi",
-   "nombre": "POCO C85",
-   "pantalla": "",
-   "camara": "",
-   "bateria": "",
-   "fondo": "blue",
-   "foto": "img/c85.webp",
-   "visible": true,
-   "opciones": [],
-   "fotos": [
-    "img/c85.webp",
-    "img/c85-2.webp",
-    "img/c85-3.webp",
-    "img/c85-4.webp"
-   ]
-  },
-  {
-   "id": "a16",
-   "orden": 13,
-   "marca": "Samsung",
-   "nombre": "Samsung Galaxy A16",
-   "pantalla": "6,7\"",
-   "camara": "50 MP",
-   "bateria": "5.000 mAh",
-   "fondo": "grad",
-   "foto": "img/a16.webp",
-   "visible": true,
-   "opciones": [],
-   "fotos": [
-    "img/a16.webp",
-    "img/a16-2.webp",
-    "img/a16-3.webp",
-    "img/a16-4.webp"
-   ]
-  },
-  {
-   "id": "c71",
-   "orden": 14,
-   "marca": "Xiaomi",
-   "nombre": "POCO C71",
-   "pantalla": "",
-   "camara": "",
-   "bateria": "",
-   "fondo": "violet",
-   "foto": "img/c71.webp",
-   "visible": true,
-   "opciones": [],
-   "fotos": [
-    "img/c71.webp",
-    "img/c71-2.webp",
-    "img/c71-3.webp",
-    "img/c71-4.webp"
-   ]
-  },
-  {
-   "id": "pad2",
-   "orden": 15,
-   "marca": "Xiaomi",
-   "nombre": "Redmi Pad 2",
-   "pantalla": "",
-   "camara": "",
-   "bateria": "",
-   "fondo": "navy",
-   "foto": "img/pad2.webp",
-   "visible": true,
-   "opciones": [],
-   "fotos": [
-    "img/pad2.webp",
-    "img/pad2-2.webp",
-    "img/pad2-3.webp",
-    "img/pad2-4.webp"
-   ]
-  },
-  {
-   "id": "g06",
-   "orden": 16,
-   "marca": "Motorola",
-   "nombre": "Motorola Moto G06",
-   "pantalla": "6,88\"",
-   "camara": "50 MP",
-   "bateria": "5.200 mAh",
-   "fondo": "grad",
-   "foto": "img/g06.webp",
-   "visible": true,
-   "opciones": [],
-   "fotos": [
-    "img/g06.webp",
-    "img/g06-2.webp",
-    "img/g06-3.webp",
-    "img/g06-4.webp"
-   ]
-  }
- ],
- "envios": {
-  "metodos": {
-   "ca_dom": {
-    "activo": true,
-    "dias": ""
-   },
-   "ca_suc": {
-    "activo": true,
-    "dias": ""
-   },
-   "an_dom": {
-    "activo": true,
-    "dias": ""
-   },
-   "an_suc": {
-    "activo": true,
-    "dias": ""
-   }
-  },
-  "zonas": [
-   {
-    "nombre": "Mar del Plata",
-    "cp": "7600-7606",
-    "precios": {
-     "ca_dom": "",
-     "ca_suc": "",
-     "an_dom": "",
-     "an_suc": ""
-    }
-   },
-   {
-    "nombre": "CABA y Buenos Aires",
-    "cp": "1000-1999, 6000-6299, 6400-8199",
-    "precios": {
-     "ca_dom": "",
-     "ca_suc": "",
-     "an_dom": "",
-     "an_suc": ""
-    }
-   },
-   {
-    "nombre": "Centro y Litoral",
-    "cp": "2000-3999, 5000-5299, 5800-5999, 6300-6399",
-    "precios": {
-     "ca_dom": "",
-     "ca_suc": "",
-     "an_dom": "",
-     "an_suc": ""
-    }
-   },
-   {
-    "nombre": "Norte y Cuyo",
-    "cp": "4000-4999, 5300-5799",
-    "precios": {
-     "ca_dom": "",
-     "ca_suc": "",
-     "an_dom": "",
-     "an_suc": ""
-    }
-   },
-   {
-    "nombre": "Patagonia",
-    "cp": "8200-9999",
-    "precios": {
-     "ca_dom": "",
-     "ca_suc": "",
-     "an_dom": "",
-     "an_suc": ""
-    }
-   }
-  ]
- }
-}
+{"tienda": {"descuento": 25, "whatsapp": "5492236950144", "telefono": "+54 9 223 695-0144", "instagram": "kove_ar", "mail": "kovecel1@gmail.com", "garantia": "con garantía", "envios": "Envíos a todo el país", "mayor_min": ""}, "envios": {"metodos": {"ca_dom": {"activo": true, "dias": ""}, "ca_suc": {"activo": true, "dias": ""}, "an_dom": {"activo": true, "dias": ""}, "an_suc": {"activo": true, "dias": ""}}, "zonas": [{"nombre": "Mar del Plata", "cp": "7600-7606", "precios": {"ca_dom": "", "ca_suc": "", "an_dom": "", "an_suc": ""}}, {"nombre": "CABA y Buenos Aires", "cp": "1000-1999, 6000-6299, 6400-8199", "precios": {"ca_dom": "", "ca_suc": "", "an_dom": "", "an_suc": ""}}, {"nombre": "Centro y Litoral", "cp": "2000-3999, 5000-5299, 5800-5999, 6300-6399", "precios": {"ca_dom": "", "ca_suc": "", "an_dom": "", "an_suc": ""}}, {"nombre": "Norte y Cuyo", "cp": "4000-4999, 5300-5799", "precios": {"ca_dom": "", "ca_suc": "", "an_dom": "", "an_suc": ""}}, {"nombre": "Patagonia", "cp": "8200-9999", "precios": {"ca_dom": "", "ca_suc": "", "an_dom": "", "an_suc": ""}}]},"productos":[
+{"id": "note15pro", "orden": 1, "marca": "Xiaomi", "nombre": "Redmi Note 15 Pro 5G", "pantalla": "6,83\"", "camara": "200 MP", "bateria": "6.580 mAh", "fondo": "violet", "foto": "img/note15pro.webp", "visible": true, "opciones": [], "fotos": ["img/note15pro.webp", "img/note15pro-2.webp", "img/note15pro-3.webp", "img/note15pro-4.webp"], "ficha": [{"n": "Color", "v": "Negro"}, {"n": "Pantalla", "v": "6,83\", AMOLED"}, {"n": "Resolución", "v": "1.5K (2772 x 1280)"}, {"n": "Fluidez", "v": "Hasta 120 Hz"}, {"n": "Cámara principal", "v": "200 MP con estabilizador óptico"}, {"n": "Cámara ultra gran angular", "v": "8 MP"}, {"n": "Cámara frontal", "v": "20 MP"}, {"n": "Video", "v": "Hasta 4K a 30 fps"}, {"n": "Batería", "v": "6.580 mAh"}, {"n": "Carga rápida", "v": "45 W"}, {"n": "Procesador", "v": "MediaTek Dimensity 7400-Ultra, 8 núcleos"}, {"n": "Sistema", "v": "Xiaomi HyperOS 2"}, {"n": "Redes", "v": "5G, 4G, 3G y 2G"}, {"n": "SIM", "v": "Dual SIM (2 nano SIM o nano SIM + eSIM)"}, {"n": "NFC", "v": "Sí"}, {"n": "Wi-Fi", "v": "Wi-Fi 6, 2,4 y 5 GHz"}, {"n": "Bluetooth", "v": "5.4"}, {"n": "Sonido", "v": "Dos parlantes, Dolby Atmos"}, {"n": "Seguridad", "v": "Lector de huella en la pantalla y desbloqueo facial"}, {"n": "Resistencia", "v": "Agua y polvo, IP66, IP68 e IP69"}, {"n": "Medidas", "v": "163,6 x 78,1 x 8 mm"}, {"n": "Peso", "v": "210 g"}]},
+{"id": "a17", "orden": 2, "marca": "Samsung", "nombre": "Samsung Galaxy A17", "pantalla": "6,7\"", "camara": "50 MP", "bateria": "5.000 mAh", "fondo": "grad", "foto": "img/a17.webp", "visible": true, "opciones": [], "fotos": ["img/a17.webp", "img/a17-2.webp", "img/a17-3.webp", "img/a17-4.webp"], "ficha": [{"n": "Color", "v": "Negro"}, {"n": "Pantalla", "v": "6,7\", Super AMOLED"}, {"n": "Resolución", "v": "2340 x 1080 (Full HD+)"}, {"n": "Cámara principal", "v": "50 MP + 5 MP + 2 MP"}, {"n": "Cámara frontal", "v": "13 MP"}, {"n": "Video", "v": "1080p"}, {"n": "Batería", "v": "5.000 mAh"}, {"n": "Procesador", "v": "MediaTek Helio G99, 8 núcleos"}, {"n": "Memoria ampliable", "v": "microSD de hasta 2 TB"}, {"n": "Sistema", "v": "Android"}, {"n": "Redes", "v": "4G, 3G y 2G"}, {"n": "Wi-Fi", "v": "2,4 y 5 GHz"}, {"n": "Bluetooth", "v": "5.3"}, {"n": "Conector", "v": "USB-C"}, {"n": "Seguridad", "v": "Lector de huella"}, {"n": "Medidas", "v": "164,4 x 77,9 x 7,5 mm"}, {"n": "Peso", "v": "190 g"}]},
+{"id": "a16-5g", "orden": 3, "marca": "Samsung", "nombre": "Samsung Galaxy A16 5G", "pantalla": "6,7\"", "camara": "50 MP", "bateria": "5.000 mAh", "fondo": "navy", "foto": "img/a16-5g.webp", "visible": true, "opciones": [], "fotos": ["img/a16-5g.webp", "img/a16-5g-2.webp", "img/a16-5g-3.webp", "img/a16-5g-4.webp"], "ficha": [{"n": "Color", "v": "Verde claro"}, {"n": "Pantalla", "v": "6,7\", Super AMOLED"}, {"n": "Resolución", "v": "2340 x 1080 (Full HD+)"}, {"n": "Fluidez", "v": "Hasta 90 Hz"}, {"n": "Cámara principal", "v": "50 MP + 5 MP + 2 MP"}, {"n": "Cámara frontal", "v": "13 MP"}, {"n": "Video", "v": "1080p a 30 fps"}, {"n": "Batería", "v": "5.000 mAh"}, {"n": "Procesador", "v": "8 núcleos, hasta 2,4 GHz"}, {"n": "Memoria ampliable", "v": "microSD de hasta 1,5 TB"}, {"n": "Sistema", "v": "Android"}, {"n": "Redes", "v": "5G, 4G, 3G y 2G"}, {"n": "NFC", "v": "Sí"}, {"n": "Wi-Fi", "v": "2,4 y 5 GHz"}, {"n": "Bluetooth", "v": "5.3"}, {"n": "Conector", "v": "USB-C"}, {"n": "Seguridad", "v": "Lector de huella"}, {"n": "Medidas", "v": "164,4 x 77,9 x 7,9 mm"}, {"n": "Peso", "v": "200 g"}]},
+{"id": "g15", "orden": 4, "marca": "Motorola", "nombre": "Motorola Moto G15", "pantalla": "6,72\"", "camara": "50 MP", "bateria": "5.200 mAh", "fondo": "blue", "foto": "img/g15.webp", "visible": true, "opciones": [], "fotos": ["img/g15.webp", "img/g15-2.webp", "img/g15-3.webp", "img/g15-4.webp"], "ficha": [{"n": "Color", "v": "Gris"}, {"n": "Pantalla", "v": "6,72\""}, {"n": "Resolución", "v": "2400 x 1080 (Full HD+)"}, {"n": "Cámara principal", "v": "50 MP"}, {"n": "Cámara gran angular", "v": "5 MP"}, {"n": "Cámara frontal", "v": "8 MP"}, {"n": "Video", "v": "1080p a 30 fps"}, {"n": "Batería", "v": "5.200 mAh"}, {"n": "Cargador incluido", "v": "20 W"}, {"n": "Procesador", "v": "MediaTek Helio G81"}, {"n": "Memoria ampliable", "v": "microSD de hasta 1 TB"}, {"n": "Sistema", "v": "Android 15"}, {"n": "Redes", "v": "4G, 3G y 2G"}, {"n": "SIM", "v": "Nano SIM"}, {"n": "NFC", "v": "Sí"}, {"n": "Wi-Fi", "v": "2,4 y 5 GHz"}, {"n": "Bluetooth", "v": "5.4"}, {"n": "Conector", "v": "USB-C"}, {"n": "Auriculares", "v": "Conector de 3,5 mm"}, {"n": "Seguridad", "v": "Lector de huella"}, {"n": "Resistencia", "v": "Salpicaduras, IP52"}, {"n": "Medidas", "v": "165,7 x 76 x 8,1 mm"}, {"n": "Peso", "v": "192 g"}]},
+{"id": "note17", "orden": 5, "marca": "Xiaomi", "nombre": "Redmi Note 17", "pantalla": "", "camara": "", "bateria": "", "fondo": "grad", "foto": "img/note17.webp", "visible": true, "opciones": [], "fotos": ["img/note17.webp", "img/note17-2.webp", "img/note17-3.webp", "img/note17-4.webp"], "ficha": [{"n": "Color", "v": "Negro"}, {"n": "Pantalla", "v": "6,99\", AMOLED Full HD+"}, {"n": "Resolución", "v": "2396 x 1080"}, {"n": "Fluidez", "v": "Hasta 120 Hz"}, {"n": "Cámara principal", "v": "50 MP"}, {"n": "Cámara frontal", "v": "16 MP"}, {"n": "Video", "v": "1080p a 30 fps"}, {"n": "Batería", "v": "7.700 mAh"}, {"n": "Carga rápida", "v": "45 W"}, {"n": "Procesador", "v": "Snapdragon 6s 4G Gen 2, 8 núcleos"}, {"n": "Memoria ampliable", "v": "microSD de hasta 2 TB"}, {"n": "Sistema", "v": "Xiaomi HyperOS 3"}, {"n": "Redes", "v": "4G, 3G y 2G"}, {"n": "SIM", "v": "Dual SIM (la segunda comparte lugar con la microSD)"}, {"n": "NFC", "v": "Según la versión"}, {"n": "Wi-Fi", "v": "2,4 y 5 GHz"}, {"n": "Bluetooth", "v": "5.0"}, {"n": "Seguridad", "v": "Lector de huella en la pantalla y desbloqueo facial"}, {"n": "Resistencia", "v": "Agua y polvo, IP65"}, {"n": "Medidas", "v": "169,7 x 79,1 x 8,5 mm"}, {"n": "Peso", "v": "224 g"}]},
+{"id": "a37", "orden": 6, "marca": "Samsung", "nombre": "Samsung Galaxy A37 5G", "pantalla": "", "camara": "", "bateria": "", "fondo": "violet", "foto": "img/a37.webp", "visible": true, "opciones": [], "fotos": ["img/a37.webp", "img/a37-2.webp", "img/a37-3.webp", "img/a37-4.webp"], "ficha": [{"n": "Color", "v": "Verde"}, {"n": "Pantalla", "v": "6,7\", Super AMOLED"}, {"n": "Resolución", "v": "2340 x 1080 (Full HD+)"}, {"n": "Fluidez", "v": "Hasta 120 Hz"}, {"n": "Cámara principal", "v": "50 MP + 8 MP + 5 MP, con estabilizador óptico"}, {"n": "Cámara frontal", "v": "12 MP"}, {"n": "Video", "v": "Hasta 4K a 30 fps"}, {"n": "Batería", "v": "5.000 mAh"}, {"n": "Procesador", "v": "8 núcleos, hasta 2,75 GHz"}, {"n": "Sistema", "v": "Android"}, {"n": "Redes", "v": "5G, 4G, 3G y 2G"}, {"n": "NFC", "v": "Sí"}, {"n": "Wi-Fi", "v": "2,4 y 5 GHz"}, {"n": "Bluetooth", "v": "5.3"}, {"n": "Conector", "v": "USB-C"}, {"n": "Seguridad", "v": "Lector de huella"}, {"n": "Medidas", "v": "162,9 x 78,2 x 7,4 mm"}, {"n": "Peso", "v": "196 g"}]},
+{"id": "note15", "orden": 7, "marca": "Xiaomi", "nombre": "Redmi Note 15", "pantalla": "", "camara": "", "bateria": "", "fondo": "blue", "foto": "img/note15.webp", "visible": true, "opciones": [], "fotos": ["img/note15.webp", "img/note15-2.webp", "img/note15-3.webp", "img/note15-4.webp"], "ficha": [{"n": "Color", "v": "Negro"}, {"n": "Pantalla", "v": "6,77\", AMOLED"}, {"n": "Resolución", "v": "2392 x 1080"}, {"n": "Fluidez", "v": "Hasta 120 Hz"}, {"n": "Cámara principal", "v": "108 MP"}, {"n": "Cámara de profundidad", "v": "2 MP"}, {"n": "Cámara frontal", "v": "20 MP"}, {"n": "Video", "v": "1080p a 60 fps"}, {"n": "Batería", "v": "6.000 mAh"}, {"n": "Carga rápida", "v": "33 W"}, {"n": "Procesador", "v": "MediaTek Helio G100-Ultra, 8 núcleos"}, {"n": "Memoria ampliable", "v": "microSD de hasta 2 TB"}, {"n": "Sistema", "v": "Xiaomi HyperOS 2"}, {"n": "Redes", "v": "4G, 3G y 2G"}, {"n": "SIM", "v": "Dual SIM (la segunda comparte lugar con la microSD)"}, {"n": "NFC", "v": "Según la versión"}, {"n": "Wi-Fi", "v": "2,4 y 5 GHz"}, {"n": "Bluetooth", "v": "5.3"}, {"n": "Sonido", "v": "Dos parlantes, Dolby Atmos"}, {"n": "Seguridad", "v": "Lector de huella en la pantalla y desbloqueo facial"}, {"n": "Resistencia", "v": "Salpicaduras y polvo, IP64"}, {"n": "Medidas", "v": "164 x 75,4 x 7,9 mm"}, {"n": "Peso", "v": "183,7 g"}]},
+{"id": "g05", "orden": 8, "marca": "Motorola", "nombre": "Motorola Moto G05", "pantalla": "", "camara": "", "bateria": "", "fondo": "navy", "foto": "img/g05.webp", "visible": true, "opciones": [], "fotos": ["img/g05.webp", "img/g05-2.webp", "img/g05-3.webp", "img/g05-4.webp"], "ficha": [{"n": "Color", "v": "Verde"}, {"n": "Pantalla", "v": "6,67\""}, {"n": "Resolución", "v": "1612 x 720 (HD+)"}, {"n": "Fluidez", "v": "90 Hz"}, {"n": "Cámara principal", "v": "50 MP"}, {"n": "Cámara frontal", "v": "8 MP"}, {"n": "Video", "v": "1080p a 30 fps"}, {"n": "Batería", "v": "5.200 mAh"}, {"n": "Cargador incluido", "v": "10 W"}, {"n": "Procesador", "v": "MediaTek Helio G81"}, {"n": "Memoria ampliable", "v": "microSD de hasta 1 TB"}, {"n": "Sistema", "v": "Android 15"}, {"n": "Redes", "v": "4G, 3G y 2G"}, {"n": "SIM", "v": "Nano SIM"}, {"n": "NFC", "v": "No"}, {"n": "Wi-Fi", "v": "2,4 y 5 GHz"}, {"n": "Bluetooth", "v": "5.4"}, {"n": "Conector", "v": "USB-C"}, {"n": "Auriculares", "v": "Conector de 3,5 mm"}, {"n": "Seguridad", "v": "Lector de huella"}, {"n": "Resistencia", "v": "Salpicaduras, IP52"}, {"n": "Medidas", "v": "165,7 x 76 x 8,1 mm"}, {"n": "Peso", "v": "192 g"}]},
+{"id": "a07", "orden": 9, "marca": "Samsung", "nombre": "Samsung Galaxy A07", "pantalla": "", "camara": "", "bateria": "", "fondo": "navy", "foto": "img/a07.webp", "visible": true, "opciones": [], "fotos": ["img/a07.webp", "img/a07-2.webp", "img/a07-3.webp", "img/a07-4.webp"], "ficha": [{"n": "Color", "v": "Negro"}, {"n": "Pantalla", "v": "6,7\", PLS LCD"}, {"n": "Resolución", "v": "1600 x 720 (HD+)"}, {"n": "Cámara principal", "v": "50 MP + 2 MP"}, {"n": "Cámara frontal", "v": "8 MP"}, {"n": "Video", "v": "1080p a 30 fps"}, {"n": "Batería", "v": "5.000 mAh"}, {"n": "Procesador", "v": "8 núcleos, hasta 2,2 GHz"}, {"n": "Memoria ampliable", "v": "microSD de hasta 2 TB"}, {"n": "Sistema", "v": "Android"}, {"n": "Redes", "v": "4G, 3G y 2G"}, {"n": "Wi-Fi", "v": "2,4 y 5 GHz"}, {"n": "Bluetooth", "v": "5.3"}, {"n": "Conector", "v": "USB-C"}, {"n": "Seguridad", "v": "Lector de huella"}, {"n": "Medidas", "v": "167,4 x 77,4 x 7,6 mm"}, {"n": "Peso", "v": "184 g"}]},
+{"id": "redmi15c", "orden": 10, "marca": "Xiaomi", "nombre": "Redmi 15C", "pantalla": "6,9\"", "camara": "50 MP", "bateria": "6.000 mAh", "fondo": "grad", "foto": "img/redmi15c.webp", "visible": true, "opciones": [], "fotos": ["img/redmi15c.webp", "img/redmi15c-2.webp", "img/redmi15c-3.webp"], "ficha": [{"n": "Color", "v": "Negro"}, {"n": "Pantalla", "v": "6,9\""}, {"n": "Resolución", "v": "1600 x 720"}, {"n": "Fluidez", "v": "Hasta 120 Hz"}, {"n": "Cámara principal", "v": "50 MP"}, {"n": "Cámara frontal", "v": "8 MP"}, {"n": "Video", "v": "1080p a 30 fps"}, {"n": "Batería", "v": "6.000 mAh"}, {"n": "Carga rápida", "v": "33 W"}, {"n": "Procesador", "v": "MediaTek Helio G81-Ultra, 8 núcleos"}, {"n": "Memoria ampliable", "v": "microSD de hasta 1 TB"}, {"n": "Sistema", "v": "Xiaomi HyperOS 2"}, {"n": "Redes", "v": "4G, 3G y 2G"}, {"n": "SIM", "v": "Dual SIM, con lugar aparte para la microSD"}, {"n": "NFC", "v": "Según la versión"}, {"n": "Wi-Fi", "v": "2,4 y 5 GHz"}, {"n": "Bluetooth", "v": "5.4"}, {"n": "Auriculares", "v": "Conector de 3,5 mm"}, {"n": "Radio FM", "v": "Sí, con auriculares"}, {"n": "Seguridad", "v": "Lector de huella lateral y desbloqueo facial"}, {"n": "Resistencia", "v": "Salpicaduras y polvo, IP64"}, {"n": "Medidas", "v": "171,6 x 79,5 x 8 mm"}, {"n": "Peso", "v": "205 g"}]},
+{"id": "a06", "orden": 11, "marca": "Samsung", "nombre": "Samsung Galaxy A06", "pantalla": "6,7\"", "camara": "50 MP", "bateria": "5.000 mAh", "fondo": "violet", "foto": "img/a06.webp", "visible": true, "opciones": [], "fotos": ["img/a06.webp", "img/a06-2.webp", "img/a06-3.webp", "img/a06-4.webp"], "ficha": [{"n": "Color", "v": "Celeste"}, {"n": "Pantalla", "v": "6,7\", PLS LCD"}, {"n": "Resolución", "v": "1600 x 720 (HD+)"}, {"n": "Cámara principal", "v": "50 MP + 2 MP"}, {"n": "Cámara frontal", "v": "8 MP"}, {"n": "Video", "v": "1080p"}, {"n": "Batería", "v": "5.000 mAh"}, {"n": "Procesador", "v": "8 núcleos, hasta 2 GHz"}, {"n": "Memoria ampliable", "v": "microSD de hasta 1 TB"}, {"n": "Sistema", "v": "Android"}, {"n": "Redes", "v": "4G, 3G y 2G"}, {"n": "Wi-Fi", "v": "2,4 y 5 GHz"}, {"n": "Bluetooth", "v": "5.3"}, {"n": "Conector", "v": "USB-C"}, {"n": "Seguridad", "v": "Lector de huella"}, {"n": "Medidas", "v": "167,3 x 77,3 x 8 mm"}, {"n": "Peso", "v": "189 g"}]},
+{"id": "c85", "orden": 12, "marca": "Xiaomi", "nombre": "POCO C85", "pantalla": "", "camara": "", "bateria": "", "fondo": "blue", "foto": "img/c85.webp", "visible": true, "opciones": [], "fotos": ["img/c85.webp", "img/c85-2.webp", "img/c85-3.webp", "img/c85-4.webp"], "ficha": [{"n": "Color", "v": "Negro"}, {"n": "Pantalla", "v": "6,9\""}, {"n": "Resolución", "v": "1600 x 720"}, {"n": "Fluidez", "v": "Hasta 120 Hz"}, {"n": "Cámara principal", "v": "50 MP"}, {"n": "Cámara frontal", "v": "8 MP"}, {"n": "Video", "v": "1080p a 30 fps"}, {"n": "Batería", "v": "6.000 mAh"}, {"n": "Carga rápida", "v": "33 W"}, {"n": "Procesador", "v": "MediaTek Helio G81-Ultra, 8 núcleos"}, {"n": "Memoria ampliable", "v": "microSD de hasta 1 TB"}, {"n": "Sistema", "v": "Xiaomi HyperOS 2"}, {"n": "Redes", "v": "4G, 3G y 2G"}, {"n": "SIM", "v": "Dual SIM, con lugar aparte para la microSD"}, {"n": "NFC", "v": "Según la versión"}, {"n": "Wi-Fi", "v": "2,4 y 5 GHz"}, {"n": "Bluetooth", "v": "5.4"}, {"n": "Auriculares", "v": "Conector de 3,5 mm"}, {"n": "Radio FM", "v": "Sí, con auriculares"}, {"n": "Seguridad", "v": "Lector de huella lateral y desbloqueo facial"}, {"n": "Resistencia", "v": "Salpicaduras y polvo, IP64"}, {"n": "Medidas", "v": "171,6 x 79,5 x 8 mm"}, {"n": "Peso", "v": "205 g"}]},
+{"id": "a16", "orden": 13, "marca": "Samsung", "nombre": "Samsung Galaxy A16", "pantalla": "6,7\"", "camara": "50 MP", "bateria": "5.000 mAh", "fondo": "grad", "foto": "img/a16.webp", "visible": true, "opciones": [], "fotos": ["img/a16.webp", "img/a16-2.webp", "img/a16-3.webp", "img/a16-4.webp"], "ficha": [{"n": "Color", "v": "Negro"}, {"n": "Pantalla", "v": "6,7\", Super AMOLED"}, {"n": "Resolución", "v": "2340 x 1080 (Full HD+)"}, {"n": "Cámara principal", "v": "50 MP + 5 MP + 2 MP"}, {"n": "Cámara frontal", "v": "13 MP"}, {"n": "Video", "v": "1080p a 30 fps"}, {"n": "Batería", "v": "5.000 mAh"}, {"n": "Procesador", "v": "8 núcleos, hasta 2,2 GHz"}, {"n": "Memoria ampliable", "v": "microSD de hasta 1,5 TB"}, {"n": "Sistema", "v": "Android"}, {"n": "Redes", "v": "4G, 3G y 2G"}, {"n": "NFC", "v": "Según la versión"}, {"n": "Wi-Fi", "v": "2,4 y 5 GHz"}, {"n": "Bluetooth", "v": "5.3"}, {"n": "Conector", "v": "USB-C"}, {"n": "Seguridad", "v": "Lector de huella"}, {"n": "Medidas", "v": "164,4 x 77,9 x 7,9 mm"}, {"n": "Peso", "v": "200 g"}]},
+{"id": "c71", "orden": 14, "marca": "Xiaomi", "nombre": "POCO C71", "pantalla": "", "camara": "", "bateria": "", "fondo": "violet", "foto": "img/c71.webp", "visible": true, "opciones": [], "fotos": ["img/c71.webp", "img/c71-2.webp", "img/c71-3.webp", "img/c71-4.webp"], "ficha": [{"n": "Color", "v": "Negro"}, {"n": "Pantalla", "v": "6,88\""}, {"n": "Resolución", "v": "1640 x 720"}, {"n": "Fluidez", "v": "Hasta 120 Hz"}, {"n": "Cámara principal", "v": "32 MP"}, {"n": "Cámara frontal", "v": "8 MP"}, {"n": "Video", "v": "1080p a 30 fps"}, {"n": "Batería", "v": "5.200 mAh"}, {"n": "Carga rápida", "v": "15 W"}, {"n": "Procesador", "v": "UNISOC T7250, 8 núcleos"}, {"n": "Memoria ampliable", "v": "microSD"}, {"n": "Sistema", "v": "Android 15 (Go Edition)"}, {"n": "Redes", "v": "4G, 3G y 2G"}, {"n": "SIM", "v": "Dual SIM, con lugar aparte para la microSD"}, {"n": "Wi-Fi", "v": "2,4 y 5 GHz"}, {"n": "Bluetooth", "v": "5.2"}, {"n": "Auriculares", "v": "Conector de 3,5 mm"}, {"n": "Radio FM", "v": "Sí, con auriculares"}, {"n": "Seguridad", "v": "Lector de huella lateral y desbloqueo facial"}, {"n": "Medidas", "v": "171,8 x 77,8 x 8,3 mm"}, {"n": "Peso", "v": "193 g"}]},
+{"id": "pad2", "orden": 15, "marca": "Xiaomi", "nombre": "Redmi Pad 2", "pantalla": "", "camara": "", "bateria": "", "fondo": "navy", "foto": "img/pad2.webp", "visible": true, "opciones": [], "fotos": ["img/pad2.webp", "img/pad2-2.webp", "img/pad2-3.webp", "img/pad2-4.webp"], "ficha": [{"n": "Color", "v": "Gris grafito"}, {"n": "Pantalla", "v": "11\""}, {"n": "Resolución", "v": "2560 x 1600"}, {"n": "Fluidez", "v": "Hasta 90 Hz"}, {"n": "Cámara trasera", "v": "8 MP"}, {"n": "Cámara frontal", "v": "5 MP"}, {"n": "Video", "v": "1080p a 30 fps"}, {"n": "Batería", "v": "9.000 mAh"}, {"n": "Carga rápida", "v": "18 W"}, {"n": "Procesador", "v": "MediaTek Helio G100-Ultra, 8 núcleos"}, {"n": "Memoria ampliable", "v": "microSD de hasta 2 TB"}, {"n": "Sistema", "v": "Xiaomi HyperOS 2"}, {"n": "Conexión", "v": "Wi-Fi 5 (sin SIM)"}, {"n": "Bluetooth", "v": "5.3"}, {"n": "Conector", "v": "USB-C"}, {"n": "Medidas", "v": "254,6 x 166 x 7,4 mm"}, {"n": "Peso", "v": "510 g"}]},
+{"id": "g06", "orden": 16, "marca": "Motorola", "nombre": "Motorola Moto G06", "pantalla": "6,88\"", "camara": "50 MP", "bateria": "5.200 mAh", "fondo": "grad", "foto": "img/g06.webp", "visible": true, "opciones": [], "fotos": ["img/g06.webp", "img/g06-2.webp", "img/g06-3.webp", "img/g06-4.webp"], "ficha": [{"n": "Color", "v": "Verde azulado"}, {"n": "Pantalla", "v": "6,88\""}, {"n": "Resolución", "v": "1604 x 720 (HD+)"}, {"n": "Fluidez", "v": "120 Hz"}, {"n": "Cámara principal", "v": "50 MP"}, {"n": "Cámara frontal", "v": "8 MP"}, {"n": "Video", "v": "1080p a 30 fps"}, {"n": "Batería", "v": "5.200 mAh"}, {"n": "Cargador incluido", "v": "10 W"}, {"n": "Procesador", "v": "MediaTek Helio G81 Extreme"}, {"n": "Memoria ampliable", "v": "microSD de hasta 1 TB"}, {"n": "Sistema", "v": "Android 15"}, {"n": "Redes", "v": "4G, 3G y 2G"}, {"n": "SIM", "v": "Nano SIM"}, {"n": "NFC", "v": "No"}, {"n": "Wi-Fi", "v": "2,4 y 5 GHz"}, {"n": "Bluetooth", "v": "6.0"}, {"n": "Conector", "v": "USB-C"}, {"n": "Auriculares", "v": "Conector de 3,5 mm"}, {"n": "Seguridad", "v": "Lector de huella"}, {"n": "Resistencia", "v": "Salpicaduras y polvo, IP64"}, {"n": "Medidas", "v": "171,4 x 77,5 x 8,3 mm"}, {"n": "Peso", "v": "194 g"}]}
+]}
 </script>
 <script src="tienda.js"></script>
 <script src="banners.js"></script>
 <!--PREVIA--><script src="datos.js"></script>
 <script src="previa.js"></script><!--/PREVIA-->
 <script src="mayorista.js"></script>
+<script src="ficha.js"></script>
 <script src="compra.js"></script>
 <script src="validar.js"></script>
 <script src="avisos.js"></script>

@@ -15,6 +15,6 @@ $('av-no').hidden=!GA;$('av-si').textContent=GA?'Aceptar':'Entendido';
 $('av-si').addEventListener('click',()=>elegir('si'));$('av-no').addEventListener('click',()=>elegir('no'));
 $('vercookies').addEventListener('click',()=>{caja.hidden=false;$('av-si').focus()});
 if(leer()==='si')cargar();caja.hidden=!!leer();
-$('list').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b)medir('add_to_cart',{items:[{item_id:b.dataset.add}]})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b)medir('add_to_cart',{items:[{item_id:b.dataset.add}]})});
 addEventListener('hashchange',()=>{if(location.hash==='#compra')medir('begin_checkout')});
 }

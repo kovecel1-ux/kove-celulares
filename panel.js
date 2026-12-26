@@ -112,11 +112,13 @@ function editor(){
  <div class="g"><label>Nombre<input id="e-nombre" name="nombre" value="${h(b.nombre)}" required maxlength="80" placeholder="Samsung Galaxy A17"></label><label>Marca<input id="e-marca" name="marca" value="${h(b.marca)}" list="marcas" required maxlength="30"></label><label>Color de fondo<select id="e-fondo" name="fondo">${[['blue','Azul'],['violet','Violeta'],['navy','Azul oscuro'],['grad','Degradado']].map(x=>`<option value="${x[0]}" ${b.fondo===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></label><label>Posición en la tienda<input id="e-orden" name="orden" value="${h(b.orden)}" inputmode="numeric" maxlength="4"></label></div>
  <datalist id="marcas">${[...new Set(['Samsung','Motorola','Xiaomi','POCO',...cat.productos.map(p=>p.marca)])].map(m=>`<option value="${h(m)}">`).join('')}</datalist>
  <fieldset><legend>Memoria, color y precio</legend><p style="margin:0 0 16px;color:#4b4a63">Una fila por cada combinación que vendas. En stock poné cuántos tenés: baja solo con cada venta. Vacío es sin límite y 0 es agotado.${+cat.tienda.descuento?` El precio con ${h(cat.tienda.descuento)}% off por transferencia se calcula solo.`:''}</p><div id="ops">${b.opciones.map(filaOp).join('')}</div><button type="button" data-a="op">Agregar opción</button></fieldset>
+ <fieldset><legend>Características</legend><label>Una por línea, con dos puntos en el medio<textarea id="e-ficha" name="ficha" rows="14" maxlength="6000" placeholder="Pantalla: 6,7 pulgadas&#10;Batería: 5.000 mAh" style="display:block;width:100%;margin-top:6px;padding:12px;border:2px solid #c9c9e6;border-radius:10px;font:16px/1.6 Inter,sans-serif">${h((b.ficha||[]).map(x=>x.n+': '+x.v).join('\n'))}</textarea></label></fieldset>
  <p class="msj" role="status"></p><div class="pie"><button class="p" id="e-ok">Guardar</button><button type="button" data-a="cancelar">Cancelar</button>${n?'':'<button type="button" class="del" data-a="borrar">Eliminar equipo</button>'}</div></form>`);
 }
 function juntar(){
  const f=raiz.querySelector('#fe');if(!f)return;
  for(const k of['nombre','marca','fondo'])b[k]=f.elements[k].value.trim();
+ b.ficha=f.elements.ficha.value.split('\n').map(l=>l.trim()).filter(Boolean).slice(0,50).map(l=>{const i=l.indexOf(':');return i<0?{n:l,v:''}:{n:l.slice(0,i).trim(),v:l.slice(i+1).trim()}});
  b.orden=num(f.elements.orden.value)||cat.productos.length+1;
  b.opciones=[...f.querySelectorAll('.op')].map(r=>{const v=n=>r.querySelector(`[name=${n}]`);return{ram:v('ram').value.trim(),gb:v('gb').value.trim(),color:v('color').value.trim(),precio:num(v('precio').value),stock:/\d/.test(v('stock').value)?Math.min(9999,parseInt(v('stock').value.replace(/\D/g,''),10)):''}});
 }
@@ -167,6 +169,7 @@ function enviar(e){
   const p=structuredClone(b);p.foto=p.fotos[0]||'';p.opciones=p.opciones.filter(o=>o.ram||o.gb||o.color||o.precio);
   const c=p.opciones.map(o=>[o.ram,o.gb,o.color.toLowerCase()].join('|'));
   if(new Set(c).size<c.length)return msj('Hay dos opciones iguales. Cambiá la memoria o el color de una.',1);
+  const y=p.ficha.find(x=>!x.n||!x.v);if(y)return msj(`En Características, revisá la línea “${y.n||y.v}”. Se escribe así: Pantalla: 6,7 pulgadas.`,1);
   hacer(btn,async()=>{await D.guardarProducto(p);b=null;aviso=`${p.nombre} se guardó.`;await recargar()})}
  if(f.id==='ft'){const t=Object.fromEntries([...new FormData(f)].map(([k,v])=>[k,v.trim()]));t.descuento=Math.min(90,num(t.descuento));t.mayor_min=num(t.mayor_min)||'';t.whatsapp=t.whatsapp.replace(/\D/g,'');t.instagram=t.instagram.replace(/^@/,'');
   if(t.whatsapp.length<10)return msj('Revisá el número de WhatsApp: tiene que incluir 549 y la característica.',1);

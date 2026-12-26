@@ -54,9 +54,10 @@ function fin(p){
 }
 const partes=[document.querySelector('main'),$('contacto')],may=$('mayorista');
 function ruta(){
- const c=location.hash==='#compra',m=location.hash==='#mayorista',antes=!sec.hidden||!may.hidden;
+ const c=location.hash==='#compra',m=location.hash==='#mayorista',f=Ficha.id(),antes=!sec.hidden||!may.hidden;
  if(!$('panel').hidden)return;
- partes[0].hidden=c||m;partes[1].hidden=c;sec.hidden=!c;may.hidden=!m;$('wa-fijo').style.display=m?'none':'';
+ partes[0].hidden=c||m||!!f;partes[1].hidden=c;sec.hidden=!c;may.hidden=!m;$('wa-fijo').style.display=m?'none':'';
+ if(Ficha.ver(f)){terminado=false;return}
  if(c){if(!terminado)form();scrollTo({top:0,behavior:'instant'})}else if(m){terminado=false;scrollTo({top:0,behavior:'instant'})}else{terminado=false;if(antes)$(location.hash.slice(1))?.scrollIntoView()}
 }
 const salir=()=>{terminado=false;location.hash='equipos'};
@@ -78,7 +79,7 @@ sec.addEventListener('submit',async e=>{
 Tienda.alCambiar(()=>{if(!sec.hidden&&!terminado&&!enviando){recordar();form()}});
 addEventListener('hashchange',ruta);
 document.querySelectorAll('header nav a,header .logo').forEach(a=>a.addEventListener('click',()=>{terminado=false}));
-window.Compra={ruta,fin(p){partes.forEach(x=>x.hidden=true);may.hidden=true;sec.hidden=false;fin(p)}};
+window.Compra={ruta,fin(p){partes.forEach(x=>x.hidden=true);may.hidden=$('ficha').hidden=true;sec.hidden=false;fin(p)}};
 ruta();
 window.Comprar?.volver?.();
 }

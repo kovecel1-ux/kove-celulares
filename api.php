@@ -28,6 +28,8 @@ function limpiarProducto(array $p): array {
     exigir($r['nombre'] !== '' && $r['marca'] !== '', 'Completá el nombre y la marca.');
     $foto = fn($f) => is_string($f) && preg_match('#^(img|fotos)/[\w./-]+$#', $f) && !str_contains($f, '..');
     $r['fotos'] = array_slice(array_values(array_filter(is_array($p['fotos'] ?? 0) ? $p['fotos'] : [$p['foto'] ?? ''], $foto)), 0, 8); $r['foto'] = $r['fotos'][0] ?? '';
+    $r['ficha'] = [];
+    foreach (array_slice(is_array($p['ficha'] ?? 0) ? $p['ficha'] : [], 0, 50) as $x) if (is_array($x) && ($k = texto($x['n'] ?? '', 40)) !== '' && ($v = texto($x['v'] ?? '', 200)) !== '') $r['ficha'][] = ['n' => $k, 'v' => $v];
     $r['opciones'] = [];
     foreach (array_slice(is_array($p['opciones'] ?? 0) ? $p['opciones'] : [], 0, 60) as $o) if (is_array($o))
         $r['opciones'][] = ['ram' => texto((string) ($o['ram'] ?? ''), 6), 'gb' => texto((string) ($o['gb'] ?? ''), 6), 'color' => texto($o['color'] ?? '', 40), 'precio' => entero($o['precio'] ?? 0), 'stock' => sinLimite($o['stock'] ?? '') ? '' : entero($o['stock'], 9999)];

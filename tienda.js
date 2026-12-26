@@ -67,14 +67,17 @@ function elegidos(){
  const precio=s=>(a,b)=>{const x=pr(a),y=pr(b);return x===null||y===null?(x===null)-(y===null):s*(x-y)},nombre=s=>(a,b)=>s*a.nombre.localeCompare(b.nombre,'es',{numeric:true});
  const f={barato:precio(1),caro:precio(-1),az:nombre(1),za:nombre(-1),nuevo:(a,b)=>(b.alta||0)-(a.alta||0)}[ord];return f?l.sort(f):l;
 }
+// Las fotos extra se cargan recién cuando el equipo aparece en pantalla
+const verFotos=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){verFotos.unobserve(e.target);e.target.querySelectorAll('[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')})}}),{threshold:.35});
 function lista(){
  const L=elegidos();$('nres').textContent=L.length===1?'1 equipo':`${L.length} equipos`;$('gar').hidden=L.length<2;$('lim').hidden=!(busca.trim()||mem||soloHay||marca!=='Todos');
  $('list').innerHTML=L.map((p,n)=>{
   const o=ops(p),e=elegida(p)||conPrecio(p)[0],d=desc();
-  return `<article class="card"><div class="pic f-${fondos.includes(p.fondo)?p.fondo:'blue'}">${(F=>`<div class="gal${F.length>1?' v':''}">${F.map((x,i)=>`<span><img src="${h(foto(x))}" alt="${h(p.nombre)}${F.length>1?`, foto ${i+1} de ${F.length}`:''}" ${i||n>3?'loading="lazy"':''}></span>`).join('')}</div>${F.length>1?`<div class="pts">${F.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div><button class="fle" type="button" data-g="-1" aria-label="Foto anterior de ${h(p.nombre)}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="fle" type="button" data-g="1" aria-label="Foto siguiente de ${h(p.nombre)}"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`:''}`)(fotos(p))}</div><h3>${h(p.nombre)}</h3>`
+  return `<article class="card"><div class="pic f-${fondos.includes(p.fondo)?p.fondo:'blue'}">${(F=>`<div class="gal${F.length>1?' v':''}">${F.map((x,i)=>`<span><img ${i?'data-':''}src="${h(foto(x))}" alt="${h(p.nombre)}${F.length>1?`, foto ${i+1} de ${F.length}`:''}" ${!i&&n>3?'loading="lazy"':''}></span>`).join('')}</div>${F.length>1?`<div class="pts">${F.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div><button class="fle" type="button" data-g="-1" aria-label="Foto anterior de ${h(p.nombre)}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="fle" type="button" data-g="1" aria-label="Foto siguiente de ${h(p.nombre)}"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`:''}`)(fotos(p))}</div><h3>${h(p.nombre)}</h3>`
   +(o.length>1?`<select id="op-${h(p.id)}" data-sel="${h(p.id)}" aria-label="Memoria y color de ${h(p.nombre)}">${o.map(x=>`<option${x===e?' selected':''} value="${h(nom(x))}">${h(nom(x))}</option>`).join('')}</select>`:e&&nom(e)?`<p class="una">${h(nom(e))}</p>`:'')
   +(e?`<div class="precio"><b>${pesos(e.precio)}</b>${d?`<span>${d}% Off Transferencia</span><strong>${pesos(transf(+e.precio))}</strong>`:''}${p.ejemplo?'<em>Precio de ejemplo</em>':''}</div>`:'')
   +`<div class="act">${o.length?`<button class="btn" type="button" data-add="${h(p.id+'|'+nom(e))}">Agregar al carrito</button>`:`<button class="btn" type="button" disabled>${e?'Sin stock':'Próximamente'}</button>`}</div></article>`}).join('')||(visibles().length?'<p style="grid-column:1/-1">No encontramos equipos con esos filtros.<br><button class="btn" type="button" data-limpiar style="margin-top:14px">Ver todos</button></p>':'<p>Pronto vas a ver los equipos acá.</p>');
+ $('list').querySelectorAll('.gal.v').forEach(g=>verFotos.observe(g));
 }
 function carrito(avisar=true){
  const{l,lista,transf:tr,n}=totales();

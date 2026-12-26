@@ -109,7 +109,7 @@ nav a{text-decoration:none;font-weight:500;padding-block:12px}nav a:hover{text-d
 .aj{width:100%;justify-content:space-between;gap:10px 14px;padding:0}.aj select{background-color:var(--wash)}.aj .so{flex:1}.aj:has(#lmem:not([hidden])) .so{flex:1 0 calc(50% - 6px)}.aj .so select{width:100%}.aj .so>span{display:none}.cta{margin:6px 0 10px}}
 #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,268px),1fr));gap:32px 20px}
 .card{display:flex;flex-direction:column}
-.pic{position:relative;height:290px;border-radius:20px;overflow:hidden}
+.pic{position:relative;height:290px;border-radius:20px;overflow:hidden}.f-blue{background:var(--blue) url(img/fondo-blue.webp) center/cover}.f-violet{background:var(--violet) url(img/fondo-violet.webp) center/cover}.f-navy{background:var(--navy) url(img/fondo-navy.webp) center/cover}.f-grad{background:#3a28cf url(img/fondo-grad.webp) center/cover}
 .pic::before{content:"";position:absolute;inset:auto -18% -22% auto;width:88%;aspect-ratio:1.18;background:url(img/iso.png) center/contain no-repeat;opacity:.1}
 .pic img{position:relative;width:100%;height:100%;object-fit:contain;transition:transform .25s}.card:hover .pic img{transform:scale(1.04)}
 .card h3{font-size:21px;margin:16px 0 10px}
@@ -256,7 +256,8 @@ dialog[open]{display:flex;flex-direction:column}
 <dialog id="d" aria-labelledby="dt"><div class="top"><h2 id="dt">Tu carrito</h2><button id="close" type="button">Cerrar</button></div><div id="items"></div><div id="tot"></div><button class="btn" id="send" type="button">Finalizar compra</button></dialog>
 
 <div id="panel" hidden></div>
-<script type="application/json" id="cat">{
+<script type="application/json" id="cat">
+{
  "tienda": {
   "descuento": 25,
   "whatsapp": "5492236950144",
@@ -276,7 +277,7 @@ dialog[open]{display:flex;flex-direction:column}
    "pantalla": "6,83\"",
    "camara": "200 MP",
    "bateria": "6.580 mAh",
-   "fondo": "blue",
+   "fondo": "violet",
    "foto": "img/note15pro.webp",
    "visible": true,
    "opciones": []
@@ -289,27 +290,14 @@ dialog[open]{display:flex;flex-direction:column}
    "pantalla": "6,7\"",
    "camara": "50 MP",
    "bateria": "5.000 mAh",
-   "fondo": "violet",
+   "fondo": "grad",
    "foto": "img/a17.webp",
    "visible": true,
    "opciones": []
   },
   {
-   "id": "g15",
-   "orden": 3,
-   "marca": "Motorola",
-   "nombre": "Motorola Moto G15",
-   "pantalla": "6,72\"",
-   "camara": "50 MP",
-   "bateria": "5.200 mAh",
-   "fondo": "blue",
-   "foto": "img/g15.webp",
-   "visible": true,
-   "opciones": []
-  },
-  {
    "id": "a16-5g",
-   "orden": 4,
+   "orden": 3,
    "marca": "Samsung",
    "nombre": "Samsung Galaxy A16 5G",
    "pantalla": "6,7\"",
@@ -321,53 +309,170 @@ dialog[open]{display:flex;flex-direction:column}
    "opciones": []
   },
   {
-   "id": "redmi15c",
+   "id": "g15",
+   "orden": 4,
+   "marca": "Motorola",
+   "nombre": "Motorola Moto G15",
+   "pantalla": "6,72\"",
+   "camara": "50 MP",
+   "bateria": "5.200 mAh",
+   "fondo": "blue",
+   "foto": "img/g15.webp",
+   "visible": true,
+   "opciones": []
+  },
+  {
+   "id": "note17",
    "orden": 5,
+   "marca": "Xiaomi",
+   "nombre": "Redmi Note 17",
+   "pantalla": "",
+   "camara": "",
+   "bateria": "",
+   "fondo": "grad",
+   "foto": "img/note17.webp",
+   "visible": true,
+   "opciones": []
+  },
+  {
+   "id": "a37",
+   "orden": 6,
+   "marca": "Samsung",
+   "nombre": "Samsung Galaxy A37 5G",
+   "pantalla": "",
+   "camara": "",
+   "bateria": "",
+   "fondo": "violet",
+   "foto": "img/a37.webp",
+   "visible": true,
+   "opciones": []
+  },
+  {
+   "id": "note15",
+   "orden": 7,
+   "marca": "Xiaomi",
+   "nombre": "Redmi Note 15",
+   "pantalla": "",
+   "camara": "",
+   "bateria": "",
+   "fondo": "blue",
+   "foto": "img/note15.webp",
+   "visible": true,
+   "opciones": []
+  },
+  {
+   "id": "g05",
+   "orden": 8,
+   "marca": "Motorola",
+   "nombre": "Motorola Moto G05",
+   "pantalla": "",
+   "camara": "",
+   "bateria": "",
+   "fondo": "navy",
+   "foto": "img/g05.webp",
+   "visible": true,
+   "opciones": []
+  },
+  {
+   "id": "a07",
+   "orden": 9,
+   "marca": "Samsung",
+   "nombre": "Samsung Galaxy A07",
+   "pantalla": "",
+   "camara": "",
+   "bateria": "",
+   "fondo": "navy",
+   "foto": "img/a07.webp",
+   "visible": true,
+   "opciones": []
+  },
+  {
+   "id": "redmi15c",
+   "orden": 10,
    "marca": "Xiaomi",
    "nombre": "Redmi 15C",
    "pantalla": "6,9\"",
    "camara": "50 MP",
    "bateria": "6.000 mAh",
-   "fondo": "violet",
+   "fondo": "grad",
    "foto": "img/redmi15c.webp",
    "visible": true,
    "opciones": []
   },
   {
-   "id": "a16",
-   "orden": 6,
-   "marca": "Samsung",
-   "nombre": "Samsung Galaxy A16",
-   "pantalla": "6,7\"",
-   "camara": "50 MP",
-   "bateria": "5.000 mAh",
-   "fondo": "blue",
-   "foto": "img/a16.webp",
-   "visible": true,
-   "opciones": []
-  },
-  {
    "id": "a06",
-   "orden": 7,
+   "orden": 11,
    "marca": "Samsung",
    "nombre": "Samsung Galaxy A06",
    "pantalla": "6,7\"",
    "camara": "50 MP",
    "bateria": "5.000 mAh",
-   "fondo": "navy",
+   "fondo": "violet",
    "foto": "img/a06.webp",
    "visible": true,
    "opciones": []
   },
   {
+   "id": "c85",
+   "orden": 12,
+   "marca": "Xiaomi",
+   "nombre": "POCO C85",
+   "pantalla": "",
+   "camara": "",
+   "bateria": "",
+   "fondo": "blue",
+   "foto": "img/c85.webp",
+   "visible": true,
+   "opciones": []
+  },
+  {
+   "id": "a16",
+   "orden": 13,
+   "marca": "Samsung",
+   "nombre": "Samsung Galaxy A16",
+   "pantalla": "6,7\"",
+   "camara": "50 MP",
+   "bateria": "5.000 mAh",
+   "fondo": "grad",
+   "foto": "img/a16.webp",
+   "visible": true,
+   "opciones": []
+  },
+  {
+   "id": "c71",
+   "orden": 14,
+   "marca": "Xiaomi",
+   "nombre": "POCO C71",
+   "pantalla": "",
+   "camara": "",
+   "bateria": "",
+   "fondo": "violet",
+   "foto": "img/c71.webp",
+   "visible": true,
+   "opciones": []
+  },
+  {
+   "id": "pad2",
+   "orden": 15,
+   "marca": "Xiaomi",
+   "nombre": "Redmi Pad 2",
+   "pantalla": "",
+   "camara": "",
+   "bateria": "",
+   "fondo": "navy",
+   "foto": "img/pad2.webp",
+   "visible": true,
+   "opciones": []
+  },
+  {
    "id": "g06",
-   "orden": 8,
+   "orden": 16,
    "marca": "Motorola",
    "nombre": "Motorola Moto G06",
    "pantalla": "6,88\"",
    "camara": "50 MP",
    "bateria": "5.200 mAh",
-   "fondo": "violet",
+   "fondo": "grad",
    "foto": "img/g06.webp",
    "visible": true,
    "opciones": []
@@ -445,7 +550,8 @@ dialog[open]{display:flex;flex-direction:column}
    }
   ]
  }
-}</script>
+}
+</script>
 <script src="tienda.js"></script>
 <script src="banners.js"></script>
 <!--PREVIA--><script src="datos.js"></script>

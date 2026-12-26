@@ -37,7 +37,7 @@ const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 const pesos=n=>'$\u00a0'+Math.round(n).toLocaleString('es-AR');
 const num=s=>{const n=parseInt(String(s).replace(/,\d{0,2}\s*$/,'').replace(/\D/g,''),10);return n>0?Math.min(n,999999999):0};
 const foto=f=>/^(img\/|fotos\/|\/_blob\/|blob:)[\w./:-]+$/.test(f||'')?f:'img/iso.png';
-const colores={blue:'#2b30ff',violet:'#571cd8',navy:'#0d0666'};
+const colores=Object.fromEntries([['blue','#2b30ff'],['violet','#571cd8'],['navy','#0d0666'],['grad','#3a28cf']].map(([k,c])=>[k,`${c} url(img/fondo-${k}.webp) center/cover`]));
 let raiz,D,O,cat,vista='equipos',b=null,cambios=false,aviso='';
 
 function abrir(el,datos,op={}){
@@ -109,7 +109,7 @@ function editor(){
  const n=!cat.productos.some(p=>p.id===b.id);
  marco(`<form id="fe"><div class="cab"><h1>${n?'Agregar equipo':h(b.nombre)}</h1></div>
  <fieldset style="border:0;padding-top:0"><legend>Fotos</legend><div id="fts">${fotosH()}</div><div class="fo"><div><input type="file" id="e-foto" accept="image/png,image/jpeg,image/webp" multiple><label for="e-foto"><span class="lk" style="border:2px solid #dcdcf2">Agregar fotos</span></label></div><p style="margin:0;font-size:14px;color:#4b4a63">Podés elegir varias juntas, hasta ${MAXF}. Quedan mejor en PNG con fondo transparente.</p></div></fieldset>
- <div class="g"><label>Nombre<input id="e-nombre" name="nombre" value="${h(b.nombre)}" required maxlength="80" placeholder="Samsung Galaxy A17"></label><label>Marca<input id="e-marca" name="marca" value="${h(b.marca)}" list="marcas" required maxlength="30"></label><label>Color de fondo<select id="e-fondo" name="fondo">${[['blue','Azul'],['violet','Violeta'],['navy','Azul oscuro']].map(x=>`<option value="${x[0]}" ${b.fondo===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></label><label>Posición en la tienda<input id="e-orden" name="orden" value="${h(b.orden)}" inputmode="numeric" maxlength="4"></label></div>
+ <div class="g"><label>Nombre<input id="e-nombre" name="nombre" value="${h(b.nombre)}" required maxlength="80" placeholder="Samsung Galaxy A17"></label><label>Marca<input id="e-marca" name="marca" value="${h(b.marca)}" list="marcas" required maxlength="30"></label><label>Color de fondo<select id="e-fondo" name="fondo">${[['blue','Azul'],['violet','Violeta'],['navy','Azul oscuro'],['grad','Degradado']].map(x=>`<option value="${x[0]}" ${b.fondo===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></label><label>Posición en la tienda<input id="e-orden" name="orden" value="${h(b.orden)}" inputmode="numeric" maxlength="4"></label></div>
  <datalist id="marcas">${[...new Set(['Samsung','Motorola','Xiaomi','POCO',...cat.productos.map(p=>p.marca)])].map(m=>`<option value="${h(m)}">`).join('')}</datalist>
  <fieldset><legend>Memoria, color y precio</legend><p style="margin:0 0 16px;color:#4b4a63">Una fila por cada combinación que vendas. En stock poné cuántos tenés: baja solo con cada venta. Vacío es sin límite y 0 es agotado.${+cat.tienda.descuento?` El precio con ${h(cat.tienda.descuento)}% off por transferencia se calcula solo.`:''}</p><div id="ops">${b.opciones.map(filaOp).join('')}</div><button type="button" data-a="op">Agregar opción</button></fieldset>
  <p class="msj" role="status"></p><div class="pie"><button class="p" id="e-ok">Guardar</button><button type="button" data-a="cancelar">Cancelar</button>${n?'':'<button type="button" class="del" data-a="borrar">Eliminar equipo</button>'}</div></form>`);

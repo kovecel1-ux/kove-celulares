@@ -23,7 +23,7 @@ function entero($v, int $max = 999999999): int { return max(0, min($max, (int) (
 
 function limpiarProducto(array $p): array {
     exigir(is_string($p['id'] ?? 0) && preg_match('/^[\w-]{1,40}$/', $p['id']), 'Ese equipo no es válido.');
-    $r = ['id' => $p['id'], 'visible' => ($p['visible'] ?? true) !== false, 'orden' => entero($p['orden'] ?? 0, 9999), 'alta' => entero($p['alta'] ?? 0, PHP_INT_MAX), 'fondo' => in_array($p['fondo'] ?? '', ['blue', 'violet', 'navy'], true) ? $p['fondo'] : 'blue'];
+    $r = ['id' => $p['id'], 'visible' => ($p['visible'] ?? true) !== false, 'orden' => entero($p['orden'] ?? 0, 9999), 'alta' => entero($p['alta'] ?? 0, PHP_INT_MAX), 'fondo' => in_array($p['fondo'] ?? '', ['blue', 'violet', 'navy', 'grad'], true) ? $p['fondo'] : 'blue'];
     foreach (['nombre' => 80, 'marca' => 30, 'pantalla' => 40, 'camara' => 40, 'bateria' => 40] as $k => $m) $r[$k] = texto($p[$k] ?? '', $m);
     exigir($r['nombre'] !== '' && $r['marca'] !== '', 'Completá el nombre y la marca.');
     $foto = fn($f) => is_string($f) && preg_match('#^(img|fotos)/[\w./-]+$#', $f) && !str_contains($f, '..');

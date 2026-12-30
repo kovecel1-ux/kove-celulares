@@ -34,7 +34,7 @@ const PERS=/ana|example|0100|30111222|Falsa|secreto/i;
 (async()=>{const b=await chromium.launch();
 for(const[n,o]of[['pc',{viewport:{width:1280,height:900}}],['cel',devices['iPhone 13']]]){
  let s=await abrir(b,['',''],o);await s.ir('/');ok(await s.p.locator('#av-no').isHidden()&&(await s.p.innerText('#av-si'))==='Entendido',n+' sin códigos: aviso de siempre');
- await s.p.click('#av-si');await comprar(s.p,'transferencia');await fin(s.p);ok(!s.st.afuera.length,n+' sin códigos: no carga nada de afuera',s.st.afuera);ok(!s.st.err.length,n+' sin errores',s.st.err);await s.cx.close();
+ await s.p.click('#av-si');await comprar(s.p,'transferencia');await fin(s.p);const wa=new URL(await s.p.locator('.fin a.btn',{hasText:'Enviar comprobante'}).getAttribute('href'));ok(wa.host==='wa.me'&&wa.pathname==='/'+base.tienda.whatsapp&&/pedido P111111 por \$\s290\.940/.test(wa.searchParams.get('text')),n+' Enviar comprobante abre WhatsApp con el pedido',wa.href);await s.p.screenshot({path:`${process.env.FOTOS||require('os').tmpdir()}/fin-${n}.png`});ok(!s.st.afuera.length,n+' sin códigos: no carga nada de afuera',s.st.afuera);ok(!s.st.err.length,n+' sin errores',s.st.err);await s.cx.close();
 
  s=await abrir(b,['G-PRUEBA','123'],o);await s.ir('/');ok((await s.p.innerText('#av-txt')).includes('Google Analytics y el píxel de Meta'),n+' el aviso nombra las dos');
  await s.p.screenshot({path:`${process.env.FOTOS||require('os').tmpdir()}/aviso-${n}.png`});

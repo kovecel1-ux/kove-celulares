@@ -69,7 +69,7 @@ sec.addEventListener('submit',async e=>{
  e.preventDefault();if(enviando)return;recordar();
  const T=Tienda.totales(),b=$('x-ok'),tr=v.pago==='transferencia';enviando=true;b.disabled=true;b.textContent='Procesando…';$('x-err').textContent='';
  try{
-  const m=metodo();if(!m)throw Error('Escribí tu código postal y elegí el envío.');if(m.precio===undefined)throw Error('Estamos calculando el envío. Probá de nuevo en unos segundos.');Tienda.ponerCp(v.cp);
+  const m=metodo();if(!m)throw Error('Escribí tu código postal y elegí el envío.');if(m.precio===undefined)throw Error('Estamos calculando el envío. Probá de nuevo en unos segundos.');Tienda.ponerCp(v.cp);if(!pg().previa)window.medir?.('add_payment_info',{payment_type:v.pago});
   const{pago,metodo:_,tocado:__,...cliente}=v,r=await Comprar.enviar({items:T.l.map(x=>({id:x.id,op:x.n,q:x.q,nombre:x.p.nombre,precio:x.precio})),cliente,pago,metodo:m.id,envioNombre:`${m.empresa}, ${m.modo.toLowerCase()}`,envio:m.precio,total:(tr?T.transf:T.lista)+(envio()||0),web:e.target.elements.web.value});
   if(r.pagar){if(!/^https:\/\/([\w-]+\.)*mercadopago\.com(\.ar)?\//.test(r.pagar))throw Error('No pudimos abrir Mercado Pago. Probá de nuevo.');location.href=r.pagar;return}
   terminado=true;Tienda.vaciar();fin(r);

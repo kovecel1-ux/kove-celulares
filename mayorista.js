@@ -14,6 +14,7 @@ f.addEventListener('submit',async e=>{
  try{await Comprar.mayorista(d)}catch(x){if(x.codigo===400)mal=x.message}
  enviando=false;b.disabled=false;t.textContent='Pedir precios';
  if(mal){er.textContent=mal;return}
+ window.medir?.('generate_lead',{tipo:'mayorista'});
  $('mok').innerHTML=`<h1>¡Gracias, ${h(d.nombre.split(' ')[0])}!</h1><p>Se abrió WhatsApp con tu pedido escrito: solo falta que toques enviar. Si no se abrió, usá este botón.</p><div class="mb"><a class="btn" target="_blank" rel="noopener" href="${h(url)}">Abrir WhatsApp</a><button class="btn o" type="button" id="motra">Volver al formulario</button></div>`;
  f.hidden=true;$('mok').hidden=false;scrollTo({top:0,behavior:'instant'});f.elements.nota.value='';guardar();
  $('motra').addEventListener('click',()=>{$('mok').hidden=true;f.hidden=false});

@@ -1,0 +1,16 @@
+const {chromium,devices}=require('playwright'),{spawn}=require('child_process');
+const s=spawn('python3',['-m','http.server','8305','--bind','127.0.0.1'],{cwd:'/home/user/kove-celulares',stdio:'ignore'});let mal=0;const ok=(c,t)=>{if(!c)mal++;console.log(c?'  ok':'  MAL',t)};
+(async()=>{await new Promise(r=>setTimeout(r,800));const b=await chromium.launch();
+for(const[n,o]of[['pc',{viewport:{width:1280,height:900}}],['cel',devices['iPhone 13']]]){const p=await(await b.newContext(o)).newPage();p.setDefaultTimeout(6000);const err=[];p.on('pageerror',e=>err.push(e.message));p.on('response',r=>r.status()>=400&&err.push(r.url()));
+await p.goto('http://127.0.0.1:8305/');await p.click('#av-si');await p.waitForSelector('.card');
+ok(await p.locator('.card').count()===17,n+' 17 equipos');ok(await p.locator('.card select,.card .una').count()===0,n+' sin memoria ni color bajo el título');
+await p.selectOption('#ord','barato');const pre=await p.locator('.card .precio b').allInnerTexts(),N=pre.map(x=>+x.replace(/\D/g,''));ok(N.every((x,i)=>!i||x>=N[i-1]),n+' ordena por precio');console.log(pre.slice(0,5).join(' | '));
+await p.selectOption('#mem','256');const c256=await p.evaluate(()=>[...document.querySelectorAll('.card')].map(c=>{const id=c.querySelector('h3 a').hash.slice(8),q=Tienda.visibles().find(x=>x.id===id),m=Math.min(...q.opciones.filter(o=>o.gb==='256').map(o=>o.precio));return +c.querySelector('.precio b').textContent.replace(/\D/g,'')===m}));ok(c256.length&&c256.every(Boolean),n+' filtro 256 GB muestra su precio');await p.selectOption('#mem','');await p.selectOption('#ord','rel');
+await p.fill('#q','g17');await p.waitForTimeout(700);await p.screenshot({path:`n-${n}1.png`});
+await p.locator('.card .act a').click();await p.waitForSelector('#ficha h1');ok(await p.locator('#ficha h1').innerText()==='Motorola Moto G17',n+' Ver opciones abre el G17');
+for(const[c,f]of[['Celeste','g17-celeste.webp'],['Rosa','g17-rosa.webp'],['Azul','g17.webp']]){await p.click(`[data-v="${c}"]`);const i=p.locator('#fi-fot .gal img');await p.waitForTimeout(250);ok((await i.first().getAttribute('src')).endsWith(f)&&await i.count()===3&&await i.evaluateAll(l=>l.every(x=>x.naturalWidth>0)),n+' foto '+c)}
+await p.click('[data-v="Rosa"]');await p.waitForTimeout(300);await p.screenshot({path:`n-${n}2.png`});await p.click('#fi-add');ok((await p.locator('#items small').innerText()).includes('Rosa'),n+' al carrito va el color elegido');await p.click('#close');
+await p.evaluate(()=>{const c=structuredClone(Tienda.base);c.productos=c.productos.slice(0,2);c.productos[0].opciones=[{ram:'8',gb:'256',color:'Negro',precio:1000,stock:2}];c.productos[1].opciones=[{gb:'128',color:'Negro',precio:900,stock:0}];localStorage.removeItem('kove-carrito');Tienda.vaciar();Tienda.mostrar(c);location.hash='equipos'});await p.fill('#q','');
+ok((await p.locator('.card .act').allInnerTexts()).join()==='Agregar al carrito,Sin stock',n+' una sola opción se agrega directo; sin stock avisa');await p.locator('[data-add]').first().click();ok(await p.locator('#count').innerText()==='1',n+' suma al carrito');
+ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),n+' sin desborde');ok(!err.length,n+' sin errores '+err.join());}
+await b.close();s.kill();console.log('MAL:',mal)})().catch(e=>{console.log(e.message);s.kill();process.exit(1)});

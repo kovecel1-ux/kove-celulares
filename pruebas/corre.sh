@@ -1,0 +1,1 @@
+T=/tmp/claude-0/s/761184539204/scratchpad; rm -rf $T/web; cp -r /home/user/kove-celulares/salida/web $T/web; mariadb -e "DROP DATABASE IF EXISTS kove_t; CREATE DATABASE kove_t"; cd $T; timeout 100 node s.js $T; grep -E 'Kove|PHP ' php.log | grep -v 'Development' | cut -c1-260 | head -12

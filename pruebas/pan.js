@@ -1,0 +1,6 @@
+const {chromium}=require('playwright'),{spawn}=require('child_process');const s=spawn('python3',['-m','http.server','8304','--bind','127.0.0.1'],{cwd:'/home/user/kove-celulares',stdio:'ignore'});
+(async()=>{await new Promise(r=>setTimeout(r,800));const b=await chromium.launch(),p=await b.newPage();p.setDefaultTimeout(6000);p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('http://127.0.0.1:8304/');await p.click('#av-si');await p.addScriptTag({url:'panel.js'});
+await p.evaluate(()=>{const c=structuredClone(Tienda.base);window.G=null;document.querySelector('main').hidden=true;document.querySelector('#panel').hidden=false;Panel.abrir(document.querySelector('#panel'),{leer:async()=>c,guardarProducto:async p=>{G=p}},{verTienda(){}})});
+await p.locator('[data-ed="a17"]').first().click();const t=p.locator('#e-ficha'),v=await t.inputValue();console.log(v.split('\n').length,'líneas;',v.split('\n')[1]);
+await t.fill(v+'\nsin dos puntos');await p.click('#e-ok');console.log(await p.locator('.msj').first().innerText(),'| guardó:',await p.evaluate(()=>!!G));
+await t.fill('Pantalla: 6,7: grande\n\nPeso: 190 g');await p.click('#e-ok');await p.waitForTimeout(300);console.log(JSON.stringify(await p.evaluate(()=>G.ficha)));await b.close()})().catch(e=>console.log('FALLA',e.message.slice(0,400))).finally(()=>s.kill());

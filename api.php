@@ -79,10 +79,15 @@ function guardarCobros(array $d): array {
     ponerAjuste('cobros', $c); return [];
 }
 function entrar(array $d): array {
-    limite('entrar', 8, 900); $m = mb_strtolower(texto($d['mail'] ?? '', 120)); $c = is_string($d['clave'] ?? 0) ? $d['clave'] : '';
+    global $seguro; limite('entrar', 8, 900); $m = mb_strtolower(texto($d['mail'] ?? '', 120)); $c = is_string($d['clave'] ?? 0) ? $d['clave'] : '';
     $a = q('SELECT * FROM admin WHERE mail=?', [$m])->fetch();
+    // Tope por cuenta, aunque los intentos vengan de muchas conexiones. Un equipo desde el que ya se entró no queda trabado por los intentos de otros.
+    $marca = fn($x) => hash_hmac('sha256', "equipo|{$x['id']}|{$x['clave']}", config()['secreto']); $conocido = $a && hash_equals($marca($a), is_string($_COOKIE['kove_eq'] ?? 0) ? $_COOKIE['kove_eq'] : '');
+    $falla = function () use ($m, $conocido) { if (!$conocido) limite('cuenta', 30, 3600, quien: $m); };
+    if (!$conocido && intentos('cuenta', 3600, $m) >= 30) throw new Aviso('Hubo demasiados intentos con esta cuenta. Esperá una hora y probá de nuevo.', 429);
     // Se verifica siempre, para que la demora no revele si el mail existe
-    $ok = password_verify($c, $a['clave'] ?? '$2y$12$abcdefghijklmnopqrstuuOhWpnE2tJZKPDvCWMV0N3cEYQqGYvLG'); if (!$a || !$ok) throw new Aviso('El mail o la contraseña no coinciden.', 401);
+    $ok = password_verify($c, $a['clave'] ?? '$2y$12$abcdefghijklmnopqrstuuOhWpnE2tJZKPDvCWMV0N3cEYQqGYvLG'); if (!$a || !$ok) { $falla(); throw new Aviso('El mail o la contraseña no coinciden.', 401); }
+    setcookie('kove_eq', $marca($a), ['expires' => time() + 15552000, 'path' => '/', 'httponly' => true, 'secure' => $seguro, 'samesite' => 'Strict']);
     sesion(); abrirSesion($a); return [];
 }
 function cambiarClave(array $a, array $d): array {
@@ -113,7 +118,7 @@ try {
     if (in_array($a, $soloPost, true) && !$post) throw new Aviso('Pedido no permitido.', 405);
     $r = match ($a) {
         'catalogo' => (function () {
-            try { vencer(1); } catch (Throwable $e) { error_log((string) $e); } $c = ajuste('cobros');
+            limite('catalogo', 1200, 600); try { vencer(1); } catch (Throwable $e) { error_log((string) $e); } $c = ajuste('cobros');
             return ['tienda' => ajuste('tienda'), 'envios' => ajuste('envios'), 'pagos' => ['transferencia' => !empty($c['alias']), 'mp' => !empty($c['token'])],
                 'productos' => array_values(array_filter(productos(), fn($p) => ($p['visible'] ?? true) !== false))];
         })(),
@@ -128,7 +133,7 @@ try {
         'entrar' => entrar($d),
         'salir' => (function () { sesion(); $_SESSION = []; session_destroy(); return []; })(),
         default => (function () use ($a, $d) {
-            $yo = dueno();
+            $yo = dueno(); limite('panel', 900, 600);
             return match ($a) {
                 'panel' => ['tienda' => ajuste('tienda'), 'envios' => ajuste('envios'), 'productos' => productos()],
                 'producto' => guardarProducto($d),

@@ -29,12 +29,16 @@ function descifrar(string $t): string {
 }
 
 /* Freno por visitante: no guarda la IP, solo una huella */
-function limite(string $accion, int $max, int $seg, string $msj = 'Hiciste demasiados intentos. Esperá unos minutos y probá de nuevo.'): void {
-    $ip = inet_pton($_SERVER['REMOTE_ADDR'] ?? '') ?: ''; if (strlen($ip) === 16) $ip = substr($ip, 0, 8);
-    $quien = hash_hmac('sha256', $accion . $ip, config()['secreto']);
+function huella(string $accion, ?string $quien): string {
+    if ($quien === null) { $quien = inet_pton($_SERVER['REMOTE_ADDR'] ?? '') ?: ''; if (strlen($quien) === 16) $quien = substr($quien, 0, 8); }
+    return hash_hmac('sha256', $accion . $quien, config()['secreto']);
+}
+function intentos(string $accion, int $seg, ?string $quien = null): int { return (int) q('SELECT COUNT(*) FROM intentos WHERE quien=? AND cuando>?', [huella($accion, $quien), time() - $seg])->fetchColumn(); }
+/* Sin $quien cuenta por conexión; con $quien, por cuenta */
+function limite(string $accion, int $max, int $seg, string $msj = 'Hiciste demasiados intentos. Esperá unos minutos y probá de nuevo.', ?string $quien = null): void {
     if (random_int(1, 50) === 1) q('DELETE FROM intentos WHERE cuando < ?', [time() - 86400]);
-    q('INSERT INTO intentos (quien, cuando) VALUES (?, ?)', [$quien, time()]);
-    if (q('SELECT COUNT(*) FROM intentos WHERE quien=? AND cuando>?', [$quien, time() - $seg])->fetchColumn() > $max) throw new Aviso($msj, 429);
+    q('INSERT INTO intentos (quien, cuando) VALUES (?, ?)', [huella($accion, $quien), time()]);
+    if (intentos($accion, $seg, $quien) > $max) throw new Aviso($msj, 429);
 }
 
 /* Las mismas cuentas que hace la página (tienda.js) */

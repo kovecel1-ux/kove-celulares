@@ -40,7 +40,7 @@ mayorista), de Argentina (zona Mar del Plata). La atiende una sola persona.
   Archivos privados bloqueados, SQLi/XSS rechazados, CSRF y rate-limit OK,
   cookies seguras. Detalle más abajo.
 - **Planilla de precios de venta** con comparación de Mercado Libre:
-  `precios_smartphones_kove.xlsx` (incluida en esta rama).
+  `precios_smartphones_kove.xlsx` (ya no está en el repositorio: tiene precios de compra).
 - Se activó la skill **Instagram Posting Agent (Ryze)** en la cuenta (crea
   posts, carruseles, Reels, historias, plan semanal; todavía no publica sola).
 
@@ -190,7 +190,7 @@ en el chat ni en el repo):
 
 ### Incluido en esta rama (`traspaso-tienda`)
 - `TRASPASO.md` (este archivo).
-- `precios_smartphones_kove.xlsx` (planilla de precios + Mercado Libre).
+- `precios_smartphones_kove.xlsx` (planilla de precios + Mercado Libre; la guarda la persona, no va al repositorio).
 - `pruebas/` (rigs de prueba + README).
 - Todo lo que ya estaba en `main` (el sitio completo, fotos en `img/`, etc.).
 
@@ -210,4 +210,4 @@ Todo esto está en `salida/`, que está en `.gitignore` (son archivos generados)
 
 > Nota: lo que está solo en `salida/` **se pierde cuando se cierra la sesión en
 > la nube**, salvo lo que ya se descargó. Lo importante (el sitio, las fotos en
-> uso, la planilla y las pruebas) sí quedó en el repo.
+> uso y las pruebas) sí quedó en el repo.

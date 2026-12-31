@@ -16,7 +16,13 @@ Header always set X-Content-Type-Options nosniff
 Header always set Referrer-Policy strict-origin-when-cross-origin
 # Ninguna otra web puede mostrar la tienda adentro de la suya
 Header always set X-Frame-Options SAMEORIGIN
-Header always set Content-Security-Policy "frame-ancestors 'self'"
+# Solo corre el código propio, y Google Analytics y Meta si se encienden en avisos.js. El sha256 es del script escrito dentro de index.html: revisar.mjs avisa si cambia
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-EDkbvk29JbptRyd5MdtHILoOKWHgUHbfhrl10k2QRv8=' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.facebook.com https://connect.facebook.net; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com; frame-ancestors 'self'"
+# El navegador entra siempre por https durante 6 meses
+Header always set Strict-Transport-Security "max-age=15552000"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+Header always unset X-Powered-By
+Header unset X-Powered-By
 </IfModule>
 <IfModule mod_expires.c>
 ExpiresActive On

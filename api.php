@@ -35,7 +35,7 @@ function limpiarProducto(array $p): array {
     foreach (array_slice(is_array($p['ficha'] ?? 0) ? $p['ficha'] : [], 0, 50) as $x) if (is_array($x) && ($k = texto($x['n'] ?? '', 40)) !== '' && ($v = texto($x['v'] ?? '', 200)) !== '') $r['ficha'][] = ['n' => $k, 'v' => $v];
     $r['opciones'] = [];
     foreach (array_slice(is_array($p['opciones'] ?? 0) ? $p['opciones'] : [], 0, 60) as $o) if (is_array($o))
-        $r['opciones'][] = ['ram' => texto((string) ($o['ram'] ?? ''), 6), 'gb' => texto((string) ($o['gb'] ?? ''), 6), 'color' => texto($o['color'] ?? '', 40), 'precio' => entero($o['precio'] ?? 0), 'stock' => sinLimite($o['stock'] ?? '') ? '' : entero($o['stock'], 9999)];
+        $r['opciones'][] = ['ram' => texto(is_scalar($o['ram'] ?? '') ? (string) ($o['ram'] ?? '') : '', 6), 'gb' => texto(is_scalar($o['gb'] ?? '') ? (string) ($o['gb'] ?? '') : '', 6), 'color' => texto($o['color'] ?? '', 40), 'precio' => entero($o['precio'] ?? 0), 'stock' => sinLimite($o['stock'] ?? '') ? '' : entero($o['stock'], 9999)];
     return $r;
 }
 function guardarProducto(array $p): array {
@@ -63,9 +63,11 @@ function guardarTienda(array $t): array {
     exigir($r['mail'] === '' || filter_var($r['mail'], FILTER_VALIDATE_EMAIL) !== false, 'Revisá el mail.'); ponerAjuste('tienda', $r); return [];
 }
 function guardarEnvios(array $e): array {
+    // Si llega mal formado se rechaza: no se pisan los costos cargados con datos vacíos
+    exigir(is_array($e['metodos'] ?? 0) && is_array($e['zonas'] ?? 0), 'Datos de envío no válidos.'); foreach ([...$e['metodos'], ...$e['zonas']] as $x) exigir(is_array($x) && is_array($x['precios'] ?? []), 'Datos de envío no válidos.');
     $r = ['metodos' => [], 'zonas' => []]; $precio = fn($p) => sinLimite($p) ? '' : entero($p);
     foreach (METODOS as $k => $_) $r['metodos'][$k] = ['activo' => ($e['metodos'][$k]['activo'] ?? true) !== false, 'dias' => texto($e['metodos'][$k]['dias'] ?? '', 40)];
-    foreach (array_slice($e['zonas'] ?? [], 0, 60) as $z) $r['zonas'][] = ['nombre' => texto($z['nombre'] ?? '', 60), 'cp' => texto($z['cp'] ?? '', 300), 'precios' => array_combine(array_keys(METODOS), array_map(fn($k) => $precio($z['precios'][$k] ?? ''), array_keys(METODOS)))];
+    foreach (array_slice($e['zonas'], 0, 60) as $z) $r['zonas'][] = ['nombre' => texto($z['nombre'] ?? '', 60), 'cp' => texto($z['cp'] ?? '', 300), 'precios' => array_combine(array_keys(METODOS), array_map(fn($k) => $precio($z['precios'][$k] ?? ''), array_keys(METODOS)))];
     ponerAjuste('envios', $r); return [];
 }
 function guardarCobros(array $d): array {
@@ -105,7 +107,7 @@ function mayorista(array $d): array {
 }
 
 try {
-    $a = (string) ($_GET['a'] ?? ''); $post = $_SERVER['REQUEST_METHOD'] === 'POST';
+    $a = is_string($_GET['a'] ?? 0) ? $_GET['a'] : ''; $post = $_SERVER['REQUEST_METHOD'] === 'POST';
     if ($a === 'aviso') { // Mercado Pago
         limite('aviso', 300, 600); $b = json_decode((string) file_get_contents('php://input', false, null, 0, 20000), true) ?: [];
         $id = (string) ($_GET['data_id'] ?? $b['data']['id'] ?? $_GET['id'] ?? ''); $tipo = $_GET['type'] ?? $_GET['topic'] ?? $b['type'] ?? '';
@@ -126,7 +128,7 @@ try {
         'comprar' => comprar($d),
         'mayorista' => mayorista($d),
         'pedido' => (function () {
-            limite('pedido', 60, 600); $n = (string) ($_GET['n'] ?? ''); $k = (string) ($_GET['k'] ?? ''); $p = pedido($n);
+            limite('pedido', 60, 600); $n = is_string($_GET['n'] ?? 0) ? $_GET['n'] : ''; $k = is_string($_GET['k'] ?? 0) ? $_GET['k'] : ''; $p = pedido($n);
             if (!$p || !hash_equals($p['token'], $k)) throw new Aviso('No encontramos ese pedido.', 404);
             if ($p['pago'] === 'mp' && in_array($p['estado'], ['pendiente', 'cancelado'], true)) { try { consultarPagos($n); $p = pedido($n); } catch (RuntimeException $e) { error_log('Kove, pedido: ' . $e->getMessage()); } }
             return paraCliente($p);
@@ -138,16 +140,16 @@ try {
             return match ($a) {
                 'panel' => ['tienda' => ajuste('tienda'), 'envios' => ajuste('envios'), 'productos' => productos()],
                 'producto' => guardarProducto($d),
-                'borrar' => (function () use ($d) { q('UPDATE productos SET borrado=1, v=v+1 WHERE id=?', [(string) ($d['id'] ?? '')]); return []; })(),
+                'borrar' => (function () use ($d) { q('UPDATE productos SET borrado=1, v=v+1 WHERE id=?', [is_string($d['id'] ?? 0) ? $d['id'] : '']); return []; })(),
                 'foto' => subirFoto(), 'tienda' => guardarTienda($d), 'envios' => guardarEnvios($d), 'cobros' => guardarCobros($d), 'clave' => cambiarClave($yo, $d),
                 'vercobros' => (function () { $c = ajuste('cobros'); return ['alias' => $c['alias'] ?? '', 'titular' => $c['titular'] ?? '', 'banco' => $c['banco'] ?? '', 'mp' => empty($c['token']) ? '' : $c['mp']]; })(),
                 'pedidos' => (function () { try { vencer(5); } catch (Throwable $e) { error_log((string) $e); } return array_map(function ($n) { $p = pedido($n); unset($p['token'], $p['link'], $p['pagos']); return $p; }, q('SELECT n FROM pedidos ORDER BY fecha DESC, id DESC LIMIT 300')->fetchAll(PDO::FETCH_COLUMN)); })(),
                 'estado' => (function () use ($d) {
                     exigir(in_array($d['estado'] ?? '', ['pendiente', 'pagado', 'enviado', 'entregado', 'revisar', 'cancelado'], true), 'Ese estado no existe.');
-                    transaccion(function () use ($d) { $p = pedido((string) ($d['n'] ?? ''), true); exigir((bool) $p, 'No encontramos ese pedido.'); cambiarEstado($p, $d['estado']); }); return [];
+                    transaccion(function () use ($d) { $p = pedido(is_string($d['n'] ?? 0) ? $d['n'] : '', true); exigir((bool) $p, 'No encontramos ese pedido.'); cambiarEstado($p, $d['estado']); }); return [];
                 })(),
                 'mayoristas' => array_map(fn($r) => ['n' => 'M' . $r['id'], 'estado' => $r['estado'], 'fecha' => gmdate('c', (int) $r['fecha'])] + json_decode($r['datos'], true), q('SELECT * FROM mayoristas ORDER BY id DESC LIMIT 300')->fetchAll()),
-                'estadom' => (function () use ($d) { exigir(in_array($d['estado'] ?? '', ['nueva', 'contactada', 'vendida', 'descartada'], true), 'Ese estado no existe.'); q('UPDATE mayoristas SET estado=? WHERE id=?', [$d['estado'], (int) substr((string) ($d['n'] ?? ''), 1)]); return []; })(),
+                'estadom' => (function () use ($d) { exigir(in_array($d['estado'] ?? '', ['nueva', 'contactada', 'vendida', 'descartada'], true), 'Ese estado no existe.'); q('UPDATE mayoristas SET estado=? WHERE id=?', [$d['estado'], (int) substr(is_string($d['n'] ?? 0) ? $d['n'] : '', 1)]); return []; })(),
                 default => throw new Aviso('No existe.', 404),
             };
         })(),

@@ -112,6 +112,8 @@ function validarCliente($c, bool $sucursal): array {
 }
 
 /* Pedidos */
+const MAX_EQUIPOS = 5; // por compra
+const MAX_SIN_PAGAR = 3; // pedidos por transferencia abiertos de una misma persona
 function pedido(string $n, bool $trabar = false): ?array {
     $r = q('SELECT * FROM pedidos WHERE n=?' . ($trabar ? ' FOR UPDATE' : ''), [$n])->fetch(); if (!$r) return null;
     return ['n' => $r['n'], 'estado' => $r['estado'], 'pago' => $r['pago'], 'total' => (int) $r['total'], 'fecha' => gmdate('c', (int) $r['fecha']), 'token' => $r['token'], 'repuesto' => (bool) $r['repuesto']] + json_decode($r['datos'], true);
@@ -142,6 +144,10 @@ function comprar(array $d): array {
         exigir(is_array($i) && is_string($i['id'] ?? 0) && is_string($i['op'] ?? 0) && is_int($i['q'] ?? 0) && $i['q'] >= 1 && $i['q'] <= 99, 'Revisá tu carrito.');
         $k = $i['id'] . '|' . $i['op']; $pedidos[$k] = ['id' => $i['id'], 'op' => $i['op'], 'q' => ($pedidos[$k]['q'] ?? 0) + $i['q']];
     }
+    exigir(array_sum(array_column($pedidos, 'q')) <= MAX_EQUIPOS, 'Podés llevar hasta ' . MAX_EQUIPOS . ' equipos por compra. Para más cantidad, escribinos por WhatsApp.');
+    // Un pedido por transferencia reserva stock sin pagar: se limita cuántos puede tener abiertos la misma persona
+    $abiertos = 0; foreach (q("SELECT datos FROM pedidos WHERE estado='pendiente' AND pago='transferencia'")->fetchAll(PDO::FETCH_COLUMN) as $x) { $x = json_decode($x, true)['cliente'] ?? []; if (digitos($x['dni'] ?? '') === digitos($cliente['dni']) || mb_strtolower($x['mail'] ?? '') === mb_strtolower($cliente['mail']) || digitos($x['tel'] ?? '') === digitos($cliente['tel'])) $abiertos++; }
+    if ($abiertos >= MAX_SIN_PAGAR) throw new Aviso('Ya tenés ' . MAX_SIN_PAGAR . ' pedidos sin pagar. Mandanos el comprobante o escribinos por WhatsApp.', 429);
     $desc = $pago === 'transferencia' ? descuento() : 0;
     $p = transaccion(function () use ($pedidos, $desc, $envio, $metodo, $cliente, $pago, $d) {
         $ids = array_values(array_unique(array_column($pedidos, 'id'))); $items = []; $sub = 0;

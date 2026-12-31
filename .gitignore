@@ -3,3 +3,9 @@ privado/config.php
 privado/codigo.php
 fotos/*
 !fotos/.htaccess
+# Costos y precios de compra: nunca van al repositorio
+*.xlsx
+*.csv
+.env*
+*.log
+*.bak

@@ -47,6 +47,7 @@ p{margin:0}img{max-width:100%;display:block}a{color:inherit}
 
 <style>
 .tira{background:var(--blue);color:#fff;text-align:center;padding:9px 16px;font:800 15px/1.35 Montserrat,sans-serif;position:relative}
+@media(max-width:640px){.tira{padding:6px 12px;font-size:clamp(10px,3.2vw,15px)}}
 .tira span{animation:titila 1.6s ease-in-out infinite}@keyframes titila{0%,45%,100%{opacity:1}70%{opacity:.15}}
 .oc{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
@@ -300,7 +301,7 @@ dialog[open]{display:flex;flex-direction:column}
 <script src="previa.js"></script><!--/PREVIA-->
 <script src="mayorista.js"></script>
 <script src="ficha.js"></script>
-<script src="compra.js"></script>
+<script src="compra.js?v=2"></script>
 <script src="validar.js"></script>
 <script src="avisos.js"></script>
 </body>

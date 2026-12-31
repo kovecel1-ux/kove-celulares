@@ -8,7 +8,7 @@ for(const f of html){
  for(const [img] of t.matchAll(/<img[^>]*>/g))if(!/\salt="/.test(img))mal.push(`${f}: imagen sin alt ${img}`);
  const usos=[...t.matchAll(/\s(?:href|src)="([^"]+)"/g)].map(m=>m[1]).concat([...t.matchAll(/srcset="([^"]+)"/g)].flatMap(m=>m[1].split(',').map(x=>x.trim().split(' ')[0])));
  for(const u of usos){if(/^(https?:|mailto:|data:)/.test(u))continue;
-  const [r,id]=u.replace(/^\/|^\.\//,'').split('#'),d=r||(u.startsWith('#')?f:'index.html');
+  const [r,id]=u.replace(/^\/|^\.\//,'').replace(/\?[^#]*/,'').split('#'),d=r||(u.startsWith('#')?f:'index.html');
   if(!hay(d))mal.push(`${f}: enlace roto ${u}`);else if(id&&!leer(d,'utf8').includes(`id="${id}"`))mal.push(`${f}: no existe #${id} en ${d}`)}
 }
 if(falta.size)console.log('Falta completar:\n '+[...falta].join('\n '));

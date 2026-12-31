@@ -7,18 +7,19 @@ if (!is_file(__DIR__ . '/privado/config.php')) { http_response_code(503); exit('
 require __DIR__ . '/privado/lib.php';
 
 $seguro = ($_SERVER['HTTPS'] ?? '') === 'on' || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+const SIN_USO = 14400, TOPE = 86400; // la sesión del panel se cierra a las 4 horas sin uso, y siempre a las 24
 function sesion(): void {
     global $seguro; if (session_status() === PHP_SESSION_ACTIVE) return;
-    ini_set('session.use_strict_mode', '1'); ini_set('session.gc_maxlifetime', '43200');
+    ini_set('session.use_strict_mode', '1'); ini_set('session.gc_maxlifetime', (string) TOPE);
     session_name('kove'); session_set_cookie_params(['path' => '/', 'httponly' => true, 'secure' => $seguro, 'samesite' => 'Strict']); session_start();
 }
 function dueno(): array {
     sesion(); $a = isset($_SESSION['id']) ? q('SELECT * FROM admin WHERE id=?', [$_SESSION['id']])->fetch() : null;
     // Cambiar la contraseña cierra las demás sesiones
-    if (!$a || !hash_equals(substr($a['clave'], -20), $_SESSION['marca'] ?? '') || time() - ($_SESSION['uso'] ?? 0) > 43200) throw new Aviso('Tu sesión terminó. Volvé a entrar.', 401);
+    if (!$a || !hash_equals(substr($a['clave'], -20), $_SESSION['marca'] ?? '') || time() - ($_SESSION['uso'] ?? 0) > SIN_USO || time() - ($_SESSION['desde'] ?? 0) > TOPE) throw new Aviso('Tu sesión terminó. Volvé a entrar.', 401);
     $_SESSION['uso'] = time(); return $a;
 }
-function abrirSesion(array $a): void { session_regenerate_id(true); $_SESSION = ['id' => $a['id'], 'marca' => substr($a['clave'], -20), 'uso' => time()]; }
+function abrirSesion(array $a): void { session_regenerate_id(true); $_SESSION = ['id' => $a['id'], 'marca' => substr($a['clave'], -20), 'uso' => time(), 'desde' => time()]; }
 function entero($v, int $max = 999999999): int { return max(0, min($max, (int) (is_scalar($v) ? $v : 0))); }
 
 function limpiarProducto(array $p): array {
